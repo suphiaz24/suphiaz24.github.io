@@ -995,3 +995,4 @@ a.skill:hover::after, a.skill:focus-visible::after { color: #fff; }
 @media (max-width: 640px) { .lc .lab-stage.lc-stage { padding: var(--s3); } }
 .fig-wide { grid-column: 1 / -1; }
 .fig-wide img { aspect-ratio: auto; max-height: none; height: auto; object-fit: contain; background: #fff; }
+.fig-fit img { aspect-ratio: auto; max-height: 640px; height: auto; object-fit: contain; }

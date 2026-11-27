@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tactile Foot Sensor · Suphia Zhang</title>
-  <meta name="description" content="A Velostat taxel-array tactile foot sensor in a 3D-printed TPU housing for the Symbiote hexapod at Cornell Physical Intelligence.">
+  <meta name="description" content="A sensing foot for the 7.47 kg MKII hexapod at Cornell Physical Intelligence: one button load cell for total force and four FSRs for center of pressure, in a round Nylon foot with a VytaFlex 60 sole.">
   <meta name="theme-color" content="#ffffff">
   <script>document.documentElement.classList.add("js");addEventListener("pagereveal",function(e){if(!e.viewTransition||location.pathname.indexOf("projects/")<0)return;var z=null;try{z=JSON.parse(sessionStorage.getItem("zoom"));sessionStorage.removeItem("zoom")}catch(_){}var s=document.documentElement.style;s.setProperty("--zx",(z?z.x:50)+"%");s.setProperty("--zy",(z?z.y:50)+"%");e.viewTransition.types.add("zoom")})</script>
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
@@ -44,7 +44,7 @@
         </div>
         <div class="toc-proj">
           <div class="toc-row"><a href="tactile-foot-sensor.html" aria-current="page">Tactile Foot Sensor</a><button type="button" class="toc-tog" aria-expanded="true" aria-controls="toc-foot" aria-label="Tactile Foot Sensor sections"></button></div>
-          <ul id="toc-foot"><li><a href="#purpose">Purpose</a></li><li><a href="#build">How it’s built</a></li><li><a href="#testing">Testing</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li><li><a href="#loadcell">Load-cell comparison</a></li></ul>
+          <ul id="toc-foot"><li><a href="#purpose">Purpose</a></li><li><a href="#build">How it works</a></li><li><a href="#evolution">Design evolution</a></li><li><a href="#testing">Simulation</a></li><li><a href="#status">Status and next steps</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li><li><a href="#loadcell">Load-cell comparison</a></li></ul>
         </div>
       </nav>
     </aside>
@@ -53,7 +53,7 @@
       <header class="product-head">
         <h1>Tactile Foot Sensor</h1>
         <p class="sub"><span class="pn">CUPI-02</span> · For the Symbiote hexapod · Cornell University Physical Intelligence · Mechanical Design Team · Mar 2026 – present</p>
-        <p class="fab"><b>Fabrication</b><span>FDM 3D printing (TPU, Nylon)</span><span>Breadboard prototyping &amp; wiring</span><span>Sensor assembly</span></p>
+        <p class="fab"><b>Fabrication</b><span>FDM 3D printing (TPU prototype, Nylon)</span><span>Urethane casting (planned)</span><span>Breadboard prototyping &amp; wiring</span><span>Sensor assembly</span></p>
       </header>
 
       <div class="product-body">
@@ -61,19 +61,81 @@
         <div class="desc">
           <section id="purpose" aria-labelledby="purpose-h">
             <h2 id="purpose-h" class="subhead">Purpose</h2>
-            <p>Symbiote is a bio-inspired multi-robot system that pairs an autonomous UAV quadcopter with a hexapod ground robot for coordinated terrain surveying. For the hexapod to walk on unstructured ground, each foot needs to feel what it is standing on.</p>
+            <p>Symbiote is a bio-inspired multi-robot system that pairs an autonomous UAV quadcopter with a hexapod ground robot for coordinated terrain surveying. A walking robot that only knows its joint angles is walking blind: it can’t tell when a foot has actually touched down, whether it landed on a slope or a rock, or how its weight is split between legs.</p>
+            <p>I designed a sensing foot for the MKII hexapod (6 legs, 18 motors, 7.47 kg, tripod gait) that answers three questions every step:</p>
+            <ol>
+              <li><b>Is this foot on the ground?</b> Contact detection with no false triggers while the leg swings.</li>
+              <li><b>How hard is it pushing?</b> Total vertical force, in newtons.</li>
+              <li><b>Where is the push centered?</b> Center of pressure (COP) in x and y, which points uphill on a slope.</li>
+            </ol>
+            <p>Combined with the leg’s joint angles, a few footfalls are enough to estimate the angle of the ground under the robot.</p>
           </section>
           <section id="build" aria-labelledby="build-h">
-            <h2 id="build-h" class="subhead">How it’s built</h2>
-            <p>I designed, built, and tested a Velostat taxel-array tactile foot sensor in a 3D-printed TPU housing. Four pressure inputs feed an Arduino, and a Python script turns the stream into a live foot-pressure heatmap with the centre of pressure and an estimate of the foot’s pitch and roll.</p>
-            <p>For the current foot, the team chose Nylon for the whole printed foot instead of TPU. Nylon is tough: it bends instead of cracking on hard touchdowns and drops. TPU is too rubbery for the socket, which has to hold the load cell rigidly and clamp onto the tibia. In TPU the cell would tilt, the rubber would soak up force, and the clamp screws would loosen. The socket isn’t stiffness-critical (an Oct 19 study found it fine in every filament tested), so Nylon’s lower stiffness only matters for the puck plate.</p>
-            <p>The sole is VytaFlex 60 instead of silicone. A silicone sole grips well on clean indoor floors but does poorly on outdoor terrain, while VytaFlex 60 works on most terrain.</p>
+            <h2 id="build-h" class="subhead">How it works</h2>
+            <p>Two sensor types split the job: <b>the load cell measures total force, and four force-sensitive resistors (FSRs) measure where that force lands.</b> Force flows through them in series, from the ground up:</p>
+            <ol>
+              <li><b>Sole:</b> molded VytaFlex 60 urethane, about 4 mm thick with a crosshatch tread. It grips, and it spreads sharp point loads so the FSRs see a smooth pressure shift instead of a spike.</li>
+              <li><b>Puck plate:</b> a stiff printed plate with four pucks, one pressing on each FSR.</li>
+              <li><b>4 FSRs (FSR 402):</b> one per corner at (±11, ±11) mm. Each reads its share of the load.</li>
+              <li><b>Carrier:</b> holds the FSRs and transfers the full load into the load cell.</li>
+              <li><b>Button load cell (ATO, 30 kg):</b> reads total vertical force through an HX711 amplifier.</li>
+              <li><b>Socket:</b> a printed cup that fits over the round Ø32.7 mm tibia tip.</li>
+            </ol>
+            <p>Because every newton passes through the FSRs and then the load cell, the load cell reads all of the force, and the FSRs only need to report the split. The two circuits stay electrically separate. An FSR’s conductance (1/resistance) is roughly proportional to force, so the COP is a force-weighted average of the four puck positions, always between −11 and +11 mm. On a slope it shifts toward the uphill side, because the high side of the sole touches first and carries more load.</p>
+            <p>Electronics: an Arduino Uno, an HX711 for the load cell, and each FSR in a voltage divider with a 2.2 kΩ resistor. The firmware streams time, force, a contact flag, COP x and y, sole squish and the raw sensor values about every 20 ms.</p>
+            <p>The team chose Nylon for all printed parts: it bends instead of cracking on hard touchdowns and drops. TPU, used on the first prototype, is too rubbery for the socket, which has to hold the load cell rigidly and clamp onto the tibia. The sole is VytaFlex 60 instead of silicone, which grips clean indoor floors but tears and wears outdoors. Urethane doesn’t glue well to Nylon, so the sole attaches mechanically (a clamp frame or cast-in undercuts), which also makes it swappable between indoor and outdoor soles.</p>
+          </section>
+          <section id="evolution" aria-labelledby="evolution-h">
+            <h2 id="evolution-h" class="subhead">Design evolution</h2>
+            <p>The foot went through three versions, each one fixing what the last one taught us.</p>
+            <div class="table-scroll">
+              <table class="spec labeled">
+                <thead><tr><th scope="col">Version</th><th scope="col">Sensors</th><th scope="col">Structure</th><th scope="col">What changed and why</th></tr></thead>
+                <tbody>
+                  <tr><td class="pn">Rev B · Nov 2026</td><td>1 button load cell (30 kg) + 4 FSRs</td><td data-label="Structure">Round Ø52 mm foot, Nylon printed parts, VytaFlex 60 sole</td><td data-label="Why">Round shape removes the weak square corners. One sealed button cell replaces two stacked cells. Urethane sole survives concrete and gravel.</td></tr>
+                  <tr><td class="pn">Rev A · Oct 2026</td><td>2 stacked 50 kg half-bridge load cells + 4 FSRs</td><td data-label="Structure">Square puck plate, PETG-class parts, silicone sole</td><td data-label="Why">First full foot built around the real tibia. COP in millimeters instead of a fake angle. Divider resistors changed from 10 kΩ to 2.2 kΩ so the FSRs stop saturating.</td></tr>
+                  <tr><td class="pn">Rev 2.4 · Sept 2026</td><td>50 kg half-bridge kit + 4-zone Velostat pad</td><td data-label="Structure">Single TPU foot cap on a one-leg test rig</td><td data-label="Why">Proved the concept. A review of its demo video showed the firmware’s “±45° pitch” was really just reporting which zone was pressed, and the sensor was calibrated far below real walking loads.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Lessons carried forward:</p>
+            <ul>
+              <li><b>Calibrate at the real working load:</b> about 24 N per standing foot for a 7.47 kg robot in a tripod gait, not a light finger press.</li>
+              <li><b>Check the real part, not the CAD model.</b> The tibia turned out to be round (Ø32.7 mm), not the rounded square in the original file, so I resized the socket pocket to a Ø33.2 mm circle with an R15.25 floor fillet to match the dome tip.</li>
+              <li><b>Measure the assembly.</b> Checking the Rev A STEP file showed the FSRs sat on diagonals, not on the axes the first code assumed, plus a pinch point at the FSR tails and over 3 mm of travel before any hard stop.</li>
+            </ul>
           </section>
           <section id="testing" aria-labelledby="testing-h">
-            <h2 id="testing-h" class="subhead">Testing</h2>
-            <p>The design was validated in MuJoCo simulation and with Arduino (C++) and Python scripts for real-time force visualization and terrain-adaptive feedback.</p>
-            <p>A finite element model of the puck plate compared filaments and thicknesses under a worst-case load: 16 N pushed up through a Ø10 mm rock at the centre of the sole, landing between all four pucks (Fig. 5). A 3 mm PETG plate bows 31 µm and 14% of each puck face lifts off its FSR. Every 5 mm plate keeps full contact: PETG bends 11.4 µm, PETG-CF 8.3 µm and Nylon 16 µm.</p>
-            <p>The load cell reading doesn’t change with plate material, because all the force runs in series from the sole through the pucks and FSRs into the load cell. Even the largest bend stays far below the 1.2 mm gap to the carrier. The real risk with a thin plate is repeatability: a partly lifted puck can land a little differently every step. The takeaway is that thickness matters more than filament. PETG-CF gives the most even pressure, and Nylon is the most flexible option. The team kept Nylon for the plate anyway, for the toughness above. The study recommends a 5 mm plate, where Nylon still keeps full puck contact; the final thickness isn’t decided yet. Nylon-CF, the stiffest of the eight filaments studied, is the fallback if more margin is needed.</p>
+            <h2 id="testing-h" class="subhead">Simulation</h2>
+            <p>Before buying parts, the design was tested in four simulations, using geometry from my CAD and the robot’s real loads. Each one changed a design decision.</p>
+            <p><b>1. Single-leg walking sim (MuJoCo).</b> A 3-joint leg probed a tilted plate on four terrains at 16 N, with sensor noise, drift and hysteresis added on purpose. The sensor math passed all 12 checks: no false contacts, COP pointing uphill, and ground angle recovered within 2°.</p>
+            <div class="table-scroll">
+              <table class="spec">
+                <thead><tr><th scope="col">Terrain</th><th scope="col">Estimated slope</th><th scope="col">True slope</th></tr></thead>
+                <tbody>
+                  <tr><td>Flat</td><td>0.17°</td><td>0.00°</td></tr>
+                  <tr><td>Pitch +12°</td><td>11.61°</td><td>12.00°</td></tr>
+                  <tr><td>Roll +12°</td><td>12.00°</td><td>12.00°</td></tr>
+                  <tr><td>Compound +8° / −10°</td><td>12.81°</td><td>12.78°</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Debugging it surfaced three findings. Recording touchdown at first touch gave up to 17° of slope error; waiting for the load to settle and correcting for sole squish cut it to under 1°. The foot needs to be level, or the math has to correct for tilt: with the tibia tilted about 20°, the COP read −15.4 mm on flat ground. And force spikes are the real danger: if the foot briefly loses contact on a slope, the force loop keeps pushing and re-contact hits about 7× the standing load. The fix is to freeze the force loop when contact is lost.</p>
+            <p><b>2. Structural FEA: which filament, how thick?</b> The puck plate, carrier and socket were checked in eight filaments (PLA, PETG, ABS, ASA, PC, Nylon, PETG-CF, Nylon-CF). The geometry was the problem, not the material: the square plate’s overhanging corner acted like a diving board. At the worst-case spike, the best safety factor was 0.8 at 3 mm, 1.1 at 4 mm and 1.6 at 5 mm, against a target of 2. With the spike capped in firmware, a 5 mm plate passes in all eight filaments. That is why Rev B went round and kept the plate at least 5 mm.</p>
+            <p><b>3. Sensor-signal study: does the filament change the readings?</b> Not for the load cell: all force passes through it in series, and the plate bends at most 0.32 mm against a 1.2 mm gap, so nothing bypasses the sensors. Not for the COP either: the error stays under 0.3 mm for every filament. It does affect FSR evenness a little: a soft 3 mm plate bows and lifts up to 25% of a puck face off its FSR, while at 5 mm every filament keeps full contact (Fig. 6). Going from 3 to 5 mm is about 4.6× stiffer, which mattered far more than the material.</p>
+            <p><b>4. Load-cell comparison.</b> An interactive footstep simulation, <a href="#loadcell">below</a>, compared the two stacked half-bridge cells against a single button cell. The 30 kg button keeps a safe margin for stumbles and drops (an uncapped spike reaches about 166 N, or 17 kg) while still giving a clean signal at the 24 N standing load.</p>
+          </section>
+          <section id="status" aria-labelledby="status-h">
+            <h2 id="status-h" class="subhead">Status and next steps</h2>
+            <p>Rev B’s design direction is locked and the CAD is being finalized in Onshape. The firmware compiles, but nothing has run on Rev B hardware yet. Next:</p>
+            <ol>
+              <li>Add the button cell details to the CAD: a steel contact disc under the button, an anti-tip guide for the carrier, and an overload stop.</li>
+              <li>Thicken the carrier (about 8 mm, or switch to Nylon-CF), since one center button now carries the bending that two cells used to share.</li>
+              <li>Rerun the plate simulation at the real 7.47 kg loads with the round Nylon geometry.</li>
+              <li>Print the mold and cast the VytaFlex sole.</li>
+              <li>Run a 9-step bench test: continuity, crosstalk, false-contact check, COP sign checks, then flat, 12° pitch and 12° roll plates, and a 4-footfall plane fit.</li>
+            </ol>
+            <p>What I learned: every major Rev B change (round shape, thicker plate, 30 kg cell, firmware spike cap) came from a simulation result, not a guess. Plate thickness and removing a corner overhang mattered far more than filament. The rare 7× re-contact spike, not everyday steps, drove the structure, the load cell size and the firmware. And sensors lie in specific ways: saturating dividers, a fake angle output and swapped wires all looked like working sensors until tested against known loads and sign checks.</p>
           </section>
         </div>
 
@@ -83,12 +145,13 @@
           <table class="spec labeled">
             <thead><tr><th scope="col">Part no.</th><th scope="col">Description</th><th scope="col">Process</th><th scope="col">Material</th><th scope="col">Status</th></tr></thead>
             <tbody>
-              <tr><td class="pn">CUPI-02-A</td><td>Taxel-array sensing layer</td><td data-label="Process">Prototyping, wiring</td><td data-label="Material">Velostat, FSRs, load cells</td><td data-label="Status">Prototype</td></tr>
-              <tr><td class="pn">CUPI-02-B</td><td>Foot housing</td><td data-label="Process">3D printing</td><td data-label="Material">TPU</td><td data-label="Status">Built</td></tr>
-              <tr><td class="pn">CUPI-02-C</td><td>Firmware and telemetry</td><td data-label="Process">Arduino (C++)</td><td data-label="Material">—</td><td data-label="Status">Working</td></tr>
+              <tr><td class="pn">CUPI-02-A</td><td>Rev 2.4 sensing layer</td><td data-label="Process">Prototyping, wiring</td><td data-label="Material">Velostat, FSRs, load cells</td><td data-label="Status">Prototype</td></tr>
+              <tr><td class="pn">CUPI-02-B</td><td>Rev 2.4 foot cap</td><td data-label="Process">3D printing</td><td data-label="Material">TPU</td><td data-label="Status">Built</td></tr>
+              <tr><td class="pn">CUPI-02-C</td><td>Firmware and telemetry</td><td data-label="Process">Arduino (C++), HX711</td><td data-label="Material">—</td><td data-label="Status">Rev B compiles, not yet on hardware</td></tr>
               <tr><td class="pn">CUPI-02-D</td><td>Pressure heatmap and tilt estimate</td><td data-label="Process">Python, MuJoCo simulation</td><td data-label="Material">—</td><td data-label="Status">Working</td></tr>
-              <tr><td class="pn">CUPI-02-E</td><td>Load-cell foot: socket, carrier, puck plate</td><td data-label="Process">FDM 3D printing</td><td data-label="Material">Nylon</td><td data-label="Status">CAD</td></tr>
-              <tr><td class="pn">CUPI-02-F</td><td>Sole</td><td data-label="Process">—</td><td data-label="Material">VytaFlex 60</td><td data-label="Status">CAD</td></tr>
+              <tr><td class="pn">CUPI-02-E</td><td>Rev B foot, Ø52 mm: socket, carrier, puck plate (≥ 5 mm)</td><td data-label="Process">FDM 3D printing</td><td data-label="Material">Nylon</td><td data-label="Status">CAD</td></tr>
+              <tr><td class="pn">CUPI-02-F</td><td>Sole, ~4 mm, crosshatch tread</td><td data-label="Process">Molded urethane</td><td data-label="Material">VytaFlex 60</td><td data-label="Status">CAD</td></tr>
+              <tr><td class="pn">CUPI-02-G</td><td>Sensors: button load cell + 4 FSR 402</td><td data-label="Process">Purchased</td><td data-label="Material">ATO-LCBU-DYHW-116, 30 kg, 2.0 mV/V, IP66</td><td data-label="Status">Selected</td></tr>
             </tbody>
           </table>
         </div>
@@ -128,7 +191,7 @@
             <video controls muted playsinline preload="none" poster="../../assets/media/cupi-foot-sensor-demo-poster.jpg">
               <source src="../../assets/media/cupi-foot-sensor-demo.mp4" type="video/mp4">
             </video>
-            <figcaption><b>Fig. 3</b>Hardware test: the serial monitor streaming pitch, roll, pad compression, and raw FSR readings.</figcaption>
+            <figcaption><b>Fig. 3</b>Rev 2.4 hardware test: the serial monitor streaming pitch, roll, pad compression, and raw FSR readings. Reviewing this video is what showed the “pitch” was really just reporting which zone was pressed.</figcaption>
           </figure>
           <figure class="fig callout-fig">
             <div class="stage">
@@ -142,7 +205,7 @@
               <button type="button" class="pin" style="left:15%;top:93%" aria-expanded="false" aria-controls="pin-9" aria-label="Part 4: VytaFlex 60 sole">4</button>
               <div class="pin-note" id="pin-9" hidden><b>VytaFlex 60 sole</b>Chosen over silicone, which grips clean indoor floors but does poorly outdoors.</div>
             </div>
-            <figcaption><b>Fig. 4</b>Foot assembly in CAD. Tap a number to see each part.</figcaption>
+            <figcaption><b>Fig. 4</b>Rev A foot assembly in CAD, with the square puck plate. Tap a number to see each part.</figcaption>
             <ol class="legend">
               <li>Socket (Nylon)</li>
               <li>Carrier</li>
@@ -150,15 +213,19 @@
               <li>VytaFlex 60 sole</li>
             </ol>
           </figure>
+          <figure class="fig fig-fit">
+            <img src="../../assets/media/cupi-foot-revb-cad.png" alt="Exploded CAD view of the round Rev B foot: a tall dark socket cup with a two-bolt clamp on top, a light-blue cylinder below it, then three stacked round discs in teal, yellow and orange" loading="lazy" width="436" height="652">
+            <figcaption><b>Fig. 5</b>Rev B foot in Onshape, exploded: the socket that clamps onto the tibia, the button load cell, and the round Ø52 mm stack below it. CAD in progress.</figcaption>
+          </figure>
           <figure class="fig fig-wide">
             <img src="../../assets/media/cupi-puck-plate-fea.png" alt="Finite element results for four puck plates under a 16 N load at the centre: PETG 3 mm bows 31 micrometres and 14% of the puck faces lift off their FSRs; PETG 5 mm bows 11.4, PETG-CF 5 mm 8.3, and Nylon 5 mm 16 micrometres, all with full puck contact" loading="lazy" width="1749" height="1147">
-            <figcaption><b>Fig. 5</b>Puck plate FEA. Top: how far each plate bows under a rock at the centre. Bottom: pressure on each puck face, with gray where the puck lifts off its FSR. The model treats the print as solid material and the FSRs as springs. At the final 7.47 kg robot weight (about 24 N per foot in a tripod gait), every bend scales up about 1.5×, with the same ranking.</figcaption>
+            <figcaption><b>Fig. 6</b>Puck plate FEA. Top: how far each plate bows under a rock at the centre. Bottom: pressure on each puck face, with gray where the puck lifts off its FSR. The model treats the print as solid material and the FSRs as springs. At the final 7.47 kg robot weight (about 24 N per foot in a tripod gait), every bend scales up about 1.5×, with the same ranking.</figcaption>
           </figure>
         </div>
       </div>
 
       <section class="specs lc" id="loadcell" aria-labelledby="lc-h">
-        <h2 id="lc-h">Load-cell comparison: two half-bridges vs ATO button</h2>
+        <h2 id="lc-h">Load-cell comparison: two half-bridges vs 30 kg ATO button</h2>
         <div class="lab">
           <div class="lab-stage lc-stage">
             <p class="lc-title">Cross-section, movement exaggerated 400×</p>
@@ -167,7 +234,7 @@
             <ul class="lc-key">
               <li><svg width="22" height="10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="#3a3a38" stroke-width="2" stroke-dasharray="4 3"/></svg>True force</li>
               <li><span class="sw a"></span>Two 50 kg half-bridges</li>
-              <li><span class="sw b"></span>ATO 20 kg button</li>
+              <li><span class="sw b"></span>ATO 30 kg button</li>
             </ul>
             <div class="lc-chartwrap">
               <svg id="lc-chart" viewBox="0 0 680 300" role="img" aria-label="Force over one step: the true force and each load cell's sampled reading"></svg>
@@ -190,25 +257,25 @@
               <tr><th scope="row">ATO peak</th><td id="lc-peak-B">—</td></tr>
             </table>
             <div class="lab-actions"><button type="button" id="lc-play" aria-pressed="true">Pause</button></div>
-            <p class="lab-note">The two-cell stack barely uses its range (small signal). The ATO button uses more of its range (twice the signal) but gets close to its limit on an uncapped spike. Try the “Firmware capped” spike and the 10 samples/s amplifier.</p>
+            <p class="lab-note">The two-cell stack barely uses its range (small signal). The 30 kg ATO button gives a stronger signal and still keeps a safe margin on an uncapped spike. Try the “Firmware capped” spike and the 10 samples/s amplifier.</p>
           </div>
         </div>
         <div class="table-scroll">
           <table class="spec lc-table">
-            <thead><tr><th scope="col"><span class="visually-hidden">Measure</span></th><th scope="col"><span class="sw a"></span>Two 50 kg half-bridges</th><th scope="col"><span class="sw b"></span>ATO 20 kg button</th></tr></thead>
+            <thead><tr><th scope="col"><span class="visually-hidden">Measure</span></th><th scope="col"><span class="sw a"></span>Two 50 kg half-bridges</th><th scope="col"><span class="sw b"></span>ATO 30 kg button</th></tr></thead>
             <tbody id="lc-table"></tbody>
           </table>
         </div>
         <details class="lc-asm">
           <summary>Assumptions</summary>
           <div class="lc-asm-ctl">
-            <label class="ctl">ATO output <output id="lc-atoMv-out">1.0 mV/V</output><input id="lc-atoMv" type="range" min="0.5" max="2.2" step="0.1" value="1.0"></label>
+            <label class="ctl">ATO output <output id="lc-atoMv-out">2.0 mV/V</output><input id="lc-atoMv" type="range" min="0.5" max="2.2" step="0.1" value="2.0"></label>
             <label class="ctl">Accuracy, two-cell <output id="lc-nlA-out">±0.5% FS</output><input id="lc-nlA" type="range" min="0.1" max="2" step="0.1" value="0.5"></label>
             <label class="ctl">Accuracy, ATO <output id="lc-nlB-out">±0.5% FS</output><input id="lc-nlB" type="range" min="0.1" max="2" step="0.1" value="0.5"></label>
             <label class="ctl">Off-center error, two-cell <output id="lc-ocA-out">2.0% / 10 mm</output><input id="lc-ocA" type="range" min="0" max="5" step="0.5" value="2"></label>
             <label class="ctl">Off-center error, ATO + dome <output id="lc-ocB-out">0.5% / 10 mm</output><input id="lc-ocB" type="range" min="0" max="5" step="0.5" value="0.5"></label>
           </div>
-          <p class="lab-note">Two half-bridges: 50 kg (490 N) rating, sensitivity 0.0125 mV/N from the foot manual (0.2 mV at 16 N); safe overload assumed 150%. ATO button: 20 kg (196 N) rating, 5 V excitation, safe overload 150% (typical for button cells), body Ø20 × 12 mm from the ATO drawing. Amplifier noise (input-referred, rms): HX711 about 50 nV at 10 samples/s and 90 nV at 80 samples/s (datasheet); NAU7802 at 320 samples/s assumed 200 nV. Footstep shape: touchdown overshoot 2.7× standing, optional slip and re-contact spike. Accuracy and off-center errors are illustrative defaults, not measured.</p>
+          <p class="lab-note">Two half-bridges: 50 kg (490 N) rating, sensitivity 0.0125 mV/N from the foot manual (0.2 mV at 16 N); safe overload assumed 150%. ATO button (ATO-LCBU-DYHW-116): 30 kg (294 N) rating, 2.0 mV/V, 5 V excitation, safe overload 150% (typical for button cells); body size assumed the same as the 20 kg drawing, Ø20 × 12 mm. Amplifier noise (input-referred, rms): HX711 about 50 nV at 10 samples/s and 90 nV at 80 samples/s (datasheet); NAU7802 at 320 samples/s assumed 200 nV. Footstep shape: touchdown overshoot 2.7× standing, optional slip and re-contact spike. Accuracy and off-center errors are illustrative defaults, not measured.</p>
         </details>
       </section>
 

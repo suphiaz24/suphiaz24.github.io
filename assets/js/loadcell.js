@@ -1,5 +1,5 @@
 // Foot load cell comparison: one footstep on the MKII hexapod, run through two sensor stacks.
-// Rev A: two 50 kg half-bridge cells. Rev B: one ATO 20 kg button cell.
+// Rev A: two 50 kg half-bridge cells. Rev B: one ATO 30 kg button cell.
 (function () {
   var root = document.getElementById('loadcell');
   if (!root) return;
@@ -8,7 +8,7 @@
   var COL = { A: '#1b5e9b', B: '#b4530f', ink: '#1a1a1a', ink2: '#3a3a38', muted: '#5f5f5b', grid: '#e6e6e3', base: '#b9b9b5' };
   var CELLS = {
     A: { name: 'Two 50 kg half-bridges', short: 'Two-cell', cap: 490, color: COL.A, height: 15.6, mass: '~25 g (2 cells)', wires: '6 wires, opposite wiring', price: '~$10 (kit)' },
-    B: { name: 'ATO 20 kg button', short: 'ATO', cap: 196, color: COL.B, height: 12.0, mass: '~15–20 g', wires: '4 wires, direct', price: '~$54–134' }
+    B: { name: 'ATO 30 kg button', short: 'ATO', cap: 294, color: COL.B, height: 12.0, mass: '~15–20 g', wires: '4 wires, direct', price: '~$54–134' }
   };
   var AMP = { hx10: { sps: 10, nv: 50 }, hx80: { sps: 80, nv: 90 }, nau320: { sps: 320, nv: 200 } };
   var st = {};
@@ -169,7 +169,7 @@
       } else {
         var bw = 20 * S, bh = 10 * S;
         s += rect(cx - bw / 2, y, bw, bh, P.cell) + rect(cx - bw / 2, y, bw * fill, bh, c.color, 'opacity=".7"');
-        s += txt(cx, y + bh / 2 + 4, '20 kg button', 'text-anchor="middle" class="lbl"');
+        s += txt(cx, y + bh / 2 + 4, '30 kg button', 'text-anchor="middle" class="lbl"');
         s += '<rect x="' + (cx - 5) + '" y="' + (y + bh) + '" width="10" height="' + 2 * S + '" rx="5" fill="' + P.steel + '"/>';
       }
       s += '<line x1="' + (x + 4) + '" x2="' + (x + 4) + '" y1="' + top + '" y2="' + (top + cellH) + '" stroke="' + COL.ink2 + '"/>';
@@ -215,7 +215,7 @@
     var row = function (lab, va, vb, best) { return '<tr><th scope="row">' + lab + '</th><td' + win(best === 'a') + '>' + va + '</td><td' + win(best === 'b') + '>' + vb + '</td></tr>'; };
     var lower = function (x, y) { return x < y ? 'a' : y < x ? 'b' : ''; };
     $('lc-table').innerHTML =
-      row('Rated capacity', '490 N (50 kg)', '196 N (20 kg)', '') +
+      row('Rated capacity', '490 N (50 kg)', '294 N (30 kg)', '') +
       row('Peak load this step', a.pct.toFixed(0) + '% of rating', b.pct.toFixed(0) + '% of rating', a.pct > 150 ? '' : (b.pct > 150 ? 'a' : '')) +
       row('Signal when standing', a.standMv.toFixed(2) + ' mV', b.standMv.toFixed(2) + ' mV', a.standMv > b.standMv ? 'a' : 'b') +
       row('Amplifier counts when standing', Math.round(a.counts).toLocaleString(), Math.round(b.counts).toLocaleString(), a.counts > b.counts ? 'a' : 'b') +
