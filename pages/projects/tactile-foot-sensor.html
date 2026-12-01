@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tactile Foot Sensor · Suphia Zhang</title>
-  <meta name="description" content="A sensing foot for the 7.47 kg MKII hexapod at Cornell Physical Intelligence: one button load cell for total force and four FSRs for center of pressure, in a round Nylon foot with a VytaFlex 60 sole.">
+  <meta name="description" content="A sensing foot for the 7.47 kg MKII hexapod at Cornell Physical Intelligence: one button load cell for total force and four FSRs for center of pressure, in a round ASA foot with a VytaFlex 60 sole.">
   <meta name="theme-color" content="#ffffff">
   <script>document.documentElement.classList.add("js");addEventListener("pagereveal",function(e){if(!e.viewTransition||location.pathname.indexOf("projects/")<0)return;var z=null;try{z=JSON.parse(sessionStorage.getItem("zoom"));sessionStorage.removeItem("zoom")}catch(_){}var s=document.documentElement.style;s.setProperty("--zx",(z?z.x:50)+"%");s.setProperty("--zy",(z?z.y:50)+"%");e.viewTransition.types.add("zoom")})</script>
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
@@ -53,7 +53,7 @@
       <header class="product-head">
         <h1>Tactile Foot Sensor</h1>
         <p class="sub"><span class="pn">CUPI-02</span> · For the Symbiote hexapod · Cornell University Physical Intelligence · Mechanical Design Team · Mar 2026 – present</p>
-        <p class="fab"><b>Fabrication</b><span>FDM 3D printing (TPU prototype, Nylon)</span><span>Urethane casting (planned)</span><span>Breadboard prototyping &amp; wiring</span><span>Sensor assembly</span></p>
+        <p class="fab"><b>Fabrication</b><span>FDM 3D printing (TPU prototype, ASA)</span><span>Urethane casting (planned)</span><span>Breadboard prototyping &amp; wiring</span><span>Sensor assembly</span></p>
       </header>
 
       <div class="product-body">
@@ -83,7 +83,7 @@
             </ol>
             <p>Because every newton passes through the FSRs and then the load cell, the load cell reads all of the force, and the FSRs only need to report the split. The two circuits stay electrically separate. An FSR’s conductance (1/resistance) is roughly proportional to force, so the COP is a force-weighted average of the four puck positions, always between −11 and +11 mm. On a slope it shifts toward the uphill side, because the high side of the sole touches first and carries more load.</p>
             <p>Electronics: an Arduino Uno, an HX711 for the load cell, and each FSR in a voltage divider with a 2.2 kΩ resistor. The firmware streams time, force, a contact flag, COP x and y, sole squish and the raw sensor values about every 20 ms.</p>
-            <p>The team chose Nylon for all printed parts: it bends instead of cracking on hard touchdowns and drops. TPU, used on the first prototype, is too rubbery for the socket, which has to hold the load cell rigidly and clamp onto the tibia. The sole is VytaFlex 60 instead of silicone, which grips clean indoor floors but tears and wears outdoors. Urethane doesn’t glue well to Nylon, so the sole attaches mechanically (a clamp frame or cast-in undercuts), which also makes it swappable between indoor and outdoor soles.</p>
+            <p>The printed parts are planned in ASA. TPU, used on the first prototype, is too rubbery for the socket, which has to hold the load cell rigidly and clamp onto the tibia. The sole is VytaFlex 60 instead of silicone, which grips clean indoor floors but tears and wears outdoors. The sole attaches mechanically (a clamp frame or cast-in undercuts), which also makes it swappable between indoor and outdoor soles.</p>
           </section>
           <section id="evolution" aria-labelledby="evolution-h">
             <h2 id="evolution-h" class="subhead">Design evolution</h2>
@@ -92,7 +92,7 @@
               <table class="spec labeled">
                 <thead><tr><th scope="col">Version</th><th scope="col">Sensors</th><th scope="col">Structure</th><th scope="col">What changed and why</th></tr></thead>
                 <tbody>
-                  <tr><td class="pn">Rev B · Nov 2026</td><td>1 button load cell (30 kg) + 4 FSRs</td><td data-label="Structure">Round Ø52 mm foot, Nylon printed parts, VytaFlex 60 sole</td><td data-label="Why">Round shape removes the weak square corners. One sealed button cell replaces two stacked cells. Urethane sole survives concrete and gravel.</td></tr>
+                  <tr><td class="pn">Rev B · Nov 2026</td><td>1 button load cell (30 kg) + 4 FSRs</td><td data-label="Structure">Round Ø52 mm foot, ASA printed parts, VytaFlex 60 sole</td><td data-label="Why">Round shape removes the weak square corners. One sealed button cell replaces two stacked cells. Urethane sole survives concrete and gravel.</td></tr>
                   <tr><td class="pn">Rev A · Oct 2026</td><td>2 stacked 50 kg half-bridge load cells + 4 FSRs</td><td data-label="Structure">Square puck plate, PETG-class parts, silicone sole</td><td data-label="Why">First full foot built around the real tibia. COP in millimeters instead of a fake angle. Divider resistors changed from 10 kΩ to 2.2 kΩ so the FSRs stop saturating.</td></tr>
                   <tr><td class="pn">Rev 2.4 · Sept 2026</td><td>50 kg half-bridge kit + 4-zone Velostat pad</td><td data-label="Structure">Single TPU foot cap on a one-leg test rig</td><td data-label="Why">Proved the concept. A review of its demo video showed the firmware’s “±45° pitch” was really just reporting which zone was pressed, and the sensor was calibrated far below real walking loads.</td></tr>
                 </tbody>
@@ -131,7 +131,7 @@
             <ol>
               <li>Add the button cell details to the CAD: a steel contact disc under the button, an anti-tip guide for the carrier, and an overload stop.</li>
               <li>Thicken the carrier (about 8 mm, or switch to Nylon-CF), since one center button now carries the bending that two cells used to share.</li>
-              <li>Rerun the plate simulation at the real 7.47 kg loads with the round Nylon geometry.</li>
+              <li>Rerun the plate simulation at the real 7.47 kg loads with the round ASA geometry.</li>
               <li>Print the mold and cast the VytaFlex sole.</li>
               <li>Run a 9-step bench test: continuity, crosstalk, false-contact check, COP sign checks, then flat, 12° pitch and 12° roll plates, and a 4-footfall plane fit.</li>
             </ol>
@@ -149,7 +149,7 @@
               <tr><td class="pn">CUPI-02-B</td><td>Rev 2.4 foot cap</td><td data-label="Process">3D printing</td><td data-label="Material">TPU</td><td data-label="Status">Built</td></tr>
               <tr><td class="pn">CUPI-02-C</td><td>Firmware and telemetry</td><td data-label="Process">Arduino (C++), HX711</td><td data-label="Material">—</td><td data-label="Status">Rev B compiles, not yet on hardware</td></tr>
               <tr><td class="pn">CUPI-02-D</td><td>Pressure heatmap and tilt estimate</td><td data-label="Process">Python, MuJoCo simulation</td><td data-label="Material">—</td><td data-label="Status">Working</td></tr>
-              <tr><td class="pn">CUPI-02-E</td><td>Rev B foot, Ø52 mm: socket, carrier, puck plate (≥ 5 mm)</td><td data-label="Process">FDM 3D printing</td><td data-label="Material">Nylon</td><td data-label="Status">CAD</td></tr>
+              <tr><td class="pn">CUPI-02-E</td><td>Rev B foot, Ø52 mm: socket, carrier, puck plate (≥ 5 mm)</td><td data-label="Process">FDM 3D printing</td><td data-label="Material">ASA</td><td data-label="Status">CAD</td></tr>
               <tr><td class="pn">CUPI-02-F</td><td>Sole, ~4 mm, crosshatch tread</td><td data-label="Process">Molded urethane</td><td data-label="Material">VytaFlex 60</td><td data-label="Status">CAD</td></tr>
               <tr><td class="pn">CUPI-02-G</td><td>Sensors: button load cell + 4 FSR 402</td><td data-label="Process">Purchased</td><td data-label="Material">ATO-LCBU-DYHW-116, 30 kg, 2.0 mV/V, IP66</td><td data-label="Status">Selected</td></tr>
             </tbody>
@@ -197,7 +197,7 @@
             <div class="stage">
               <img src="../../assets/media/cupi-foot-assembly-cad.jpg" alt="CAD render of the foot assembly: a dark socket with a clamped cup for the leg on top, an orange carrier, a yellow puck plate, and a black sole at the bottom" loading="lazy" width="510" height="850">
               <button type="button" class="pin" style="left:28%;top:53%" aria-expanded="false" aria-controls="pin-6" aria-label="Part 1: socket">1</button>
-              <div class="pin-note" id="pin-6" hidden><b>Socket (Nylon)</b>Holds the load cell rigidly and clamps onto the tibia. Nylon for toughness on hard touchdowns.</div>
+              <div class="pin-note" id="pin-6" hidden><b>Socket</b>Holds the load cell rigidly and clamps onto the tibia.</div>
               <button type="button" class="pin" style="left:29%;top:70%" aria-expanded="false" aria-controls="pin-7" aria-label="Part 2: carrier">2</button>
               <div class="pin-note" id="pin-7" hidden><b>Carrier</b>Sits below the load cell and moves with the foot.</div>
               <button type="button" class="pin" style="left:76%;top:86%" aria-expanded="false" aria-controls="pin-8" aria-label="Part 3: puck plate">3</button>
@@ -207,7 +207,7 @@
             </div>
             <figcaption><b>Fig. 4</b>Rev A foot assembly in CAD, with the square puck plate. Tap a number to see each part.</figcaption>
             <ol class="legend">
-              <li>Socket (Nylon)</li>
+              <li>Socket</li>
               <li>Carrier</li>
               <li>Puck plate</li>
               <li>VytaFlex 60 sole</li>
