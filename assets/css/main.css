@@ -996,3 +996,16 @@ a.skill:hover::after, a.skill:focus-visible::after { color: #fff; }
 .fig-wide { grid-column: 1 / -1; }
 .fig-wide img { aspect-ratio: auto; max-height: none; height: auto; object-fit: contain; background: #fff; }
 .fig-fit img { aspect-ratio: auto; max-height: 640px; height: auto; object-fit: contain; }
+
+/* ---------- Hero availability line ---------- */
+.intro .seeking { margin-top: var(--s3); font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.intro .seeking strong { color: var(--ink); font-weight: 600; }
+.intro .seeking a { color: var(--link); }
+
+/* ---------- Project summary up top ---------- */
+.tldr { margin: 0 0 var(--s5); padding: var(--s3) var(--s4); border-left: 3px solid var(--ink); background: var(--wash); line-height: 1.55; }
+.tldr b { display: block; font: 600 13px var(--sans); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+
+/* ---------- Pages without a photo column ---------- */
+.product-body:not(:has(> .figs)) { grid-template-columns: minmax(0, 1fr); }
+.product-body:not(:has(> .figs)) > .lead { max-width: 80ch; }

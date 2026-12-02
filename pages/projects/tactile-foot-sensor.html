@@ -52,13 +52,14 @@
     <article>
       <header class="product-head">
         <h1>Tactile Foot Sensor</h1>
-        <p class="sub"><span class="pn">CUPI-02</span> · For the Symbiote hexapod · Cornell University Physical Intelligence · Mechanical Design Team · Mar 2026 – present</p>
+        <p class="sub"><span class="pn">CUPI-02</span> · For the Symbiote hexapod · Cornell University Physical Intelligence · Mechanical Co-Lead · Mar 2026 – present</p>
         <p class="fab"><b>Fabrication</b><span>FDM 3D printing (TPU prototype, ASA)</span><span>Urethane casting (planned)</span><span>Breadboard prototyping &amp; wiring</span><span>Sensor assembly</span></p>
       </header>
 
       <div class="product-body">
         <div class="lead">
         <div class="desc">
+          <p class="tldr"><b>In short</b> I designed a foot that tells the MKII hexapod whether it’s touching the ground, how hard it’s pushing, and where: one 30 kg button load cell for total force and four FSRs for center of pressure. Across three revisions, MuJoCo walking simulations (ground slope recovered within 2°), FEA, and a load-cell study drove every design change. Rev B’s CAD is being finalized; it hasn’t run on hardware yet.</p>
           <section id="purpose" aria-labelledby="purpose-h">
             <h2 id="purpose-h" class="subhead">Purpose</h2>
             <p>Symbiote is a bio-inspired multi-robot system that pairs an autonomous UAV quadcopter with a hexapod ground robot for coordinated terrain surveying. A walking robot that only knows its joint angles is walking blind: it can’t tell when a foot has actually touched down, whether it landed on a slope or a rock, or how its weight is split between legs.</p>
@@ -162,7 +163,7 @@
             <video controls muted playsinline preload="none" poster="../../assets/media/cupi-foot-sensor-prototype-poster.jpg">
               <source src="../../assets/media/cupi-foot-sensor-prototype.mp4" type="video/mp4">
             </video>
-            <figcaption><b>Fig. 1</b>Simulated sensor inputs driving the live pressure heatmap, centre of pressure, and pitch/roll plot.</figcaption>
+            <figcaption><b>Fig. 1</b>Simulated sensor inputs driving the live pressure heatmap, center of pressure, and pitch/roll plot.</figcaption>
           </figure>
           <figure class="fig callout-fig">
             <div class="stage">
@@ -218,8 +219,8 @@
             <figcaption><b>Fig. 5</b>Rev B foot in Onshape, exploded: the socket that clamps onto the tibia, the button load cell, and the round Ø52 mm stack below it. CAD in progress.</figcaption>
           </figure>
           <figure class="fig fig-wide">
-            <img src="../../assets/media/cupi-puck-plate-fea.png" alt="Finite element results for four puck plates under a 16 N load at the centre: PETG 3 mm bows 31 micrometres and 14% of the puck faces lift off their FSRs; PETG 5 mm bows 11.4, PETG-CF 5 mm 8.3, and Nylon 5 mm 16 micrometres, all with full puck contact" loading="lazy" width="1749" height="1147">
-            <figcaption><b>Fig. 6</b>Puck plate FEA. Top: how far each plate bows under a rock at the centre. Bottom: pressure on each puck face, with gray where the puck lifts off its FSR. The model treats the print as solid material and the FSRs as springs. At the final 7.47 kg robot weight (about 24 N per foot in a tripod gait), every bend scales up about 1.5×, with the same ranking.</figcaption>
+            <img src="../../assets/media/cupi-puck-plate-fea.png" alt="Finite element results for four puck plates under a 16 N load at the center: PETG 3 mm bows 31 micrometers and 14% of the puck faces lift off their FSRs; PETG 5 mm bows 11.4, PETG-CF 5 mm 8.3, and Nylon 5 mm 16 micrometers, all with full puck contact" loading="lazy" width="1749" height="1147">
+            <figcaption><b>Fig. 6</b>Puck plate FEA. Top: how far each plate bows under a rock at the center. Bottom: pressure on each puck face, with gray where the puck lifts off its FSR. The model treats the print as solid material and the FSRs as springs. At the final 7.47 kg robot weight (about 24 N per foot in a tripod gait), every bend scales up about 1.5×, with the same ranking.</figcaption>
           </figure>
         </div>
       </div>
