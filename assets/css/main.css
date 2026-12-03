@@ -1003,7 +1003,7 @@ a.skill:hover::after, a.skill:focus-visible::after { color: #fff; }
 .intro .seeking a { color: var(--link); }
 
 /* ---------- Project summary up top ---------- */
-.tldr { margin: 0 0 var(--s5); padding: var(--s3) var(--s4); border-left: 3px solid var(--ink); background: var(--wash); line-height: 1.55; }
+.tldr { margin: 0 0 var(--s5); padding: var(--s3) var(--s4); border: 1px solid var(--ink); background: #fff; line-height: 1.55; }
 .tldr b { display: block; font: 600 13px var(--sans); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
 
 /* ---------- Pages without a photo column ---------- */
