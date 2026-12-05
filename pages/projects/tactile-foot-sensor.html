@@ -38,15 +38,15 @@
       <nav class="toc">
         <div class="toc-proj">
           <div class="toc-row"><a href="tactile-foot-sensor.html" aria-current="page">Tactile Foot Sensor</a><button type="button" class="toc-tog" aria-expanded="true" aria-controls="toc-foot" aria-label="Tactile Foot Sensor sections"></button></div>
-          <ul id="toc-foot"><li><a href="#purpose">Purpose</a></li><li><a href="#build">How it works</a></li><li><a href="#evolution">Design evolution</a></li><li><a href="#testing">Simulation</a></li><li><a href="#status">Status and next steps</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li><li><a href="#loadcell">Load-cell comparison</a></li></ul>
+          <ul id="toc-foot"><li><a href="#purpose">Objective &amp; constraints</a></li><li><a href="#role">My role vs. the team</a></li><li><a href="#build">Design &amp; CAD</a></li><li><a href="#testing">Simulation &amp; FEA</a></li><li><a href="#evolution">Prototyping &amp; DFM</a></li><li><a href="#status">Test &amp; validation</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li><li><a href="#loadcell">Load-cell comparison</a></li></ul>
         </div>
         <div class="toc-proj">
           <div class="toc-row"><a href="../side-projects/nibble-newton.html">Nibble Newton</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-nibble" aria-label="Nibble Newton sections"></button></div>
-          <ul id="toc-nibble" hidden><li><a href="../side-projects/nibble-newton.html#overview">Overview</a></li><li><a href="../side-projects/nibble-newton.html#prototyping">Prototyping</a></li><li><a href="../side-projects/nibble-newton.html#build">Build &amp; results</a></li><li><a href="../side-projects/nibble-newton.html#specs">Specifications</a></li><li><a href="../side-projects/nibble-newton.html#figures">Figures</a></li></ul>
+          <ul id="toc-nibble" hidden><li><a href="../side-projects/nibble-newton.html#overview">Objective &amp; constraints</a></li><li><a href="../side-projects/nibble-newton.html#role">My role vs. the team</a></li><li><a href="../side-projects/nibble-newton.html#cad">Design &amp; CAD</a></li><li><a href="../side-projects/nibble-newton.html#prototyping">Prototyping &amp; DFM</a></li><li><a href="../side-projects/nibble-newton.html#build">Test &amp; validation</a></li><li><a href="../side-projects/nibble-newton.html#specs">Specifications</a></li><li><a href="../side-projects/nibble-newton.html#figures">Figures</a></li></ul>
         </div>
         <div class="toc-proj">
           <div class="toc-row"><a href="flapping-wing-vehicle.html">Flapping-Wing Vehicle</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-fwv" aria-label="Flapping-Wing Vehicle sections"></button></div>
-          <ul id="toc-fwv" hidden><li><a href="flapping-wing-vehicle.html#purpose">Purpose</a></li><li><a href="flapping-wing-vehicle.html#build">How it’s built</a></li><li><a href="flapping-wing-vehicle.html#specs">Specifications</a></li><li><a href="flapping-wing-vehicle.html#figures">Figures</a></li><li><a href="flapping-wing-vehicle.html#mechanism">Live mechanism</a></li></ul>
+          <ul id="toc-fwv" hidden><li><a href="flapping-wing-vehicle.html#purpose">Objective &amp; constraints</a></li><li><a href="flapping-wing-vehicle.html#role">My role vs. the team</a></li><li><a href="flapping-wing-vehicle.html#build">CAD &amp; simulation</a></li><li><a href="flapping-wing-vehicle.html#proto">Prototyping</a></li><li><a href="flapping-wing-vehicle.html#validation">Test &amp; validation</a></li><li><a href="flapping-wing-vehicle.html#specs">Specifications</a></li><li><a href="flapping-wing-vehicle.html#figures">Figures</a></li><li><a href="flapping-wing-vehicle.html#mechanism">Live mechanism</a></li></ul>
         </div>
       </nav>
     </aside>
@@ -63,7 +63,7 @@
         <div class="desc">
           <p class="tldr"><b>In short</b> I designed a foot that tells the MKII hexapod whether it’s touching the ground, how hard it’s pushing, and where: one 30 kg button load cell for total force and four FSRs for center of pressure. Across three revisions, MuJoCo walking simulations (ground slope recovered within 2°), FEA, and a load-cell study drove every design change. Rev B’s CAD is being finalized; it hasn’t run on hardware yet.</p>
           <section id="purpose" aria-labelledby="purpose-h">
-            <h2 id="purpose-h" class="subhead">Purpose</h2>
+            <h2 id="purpose-h" class="subhead">Objective &amp; constraints</h2>
             <p>Symbiote is a bio-inspired multi-robot system that pairs an autonomous UAV quadcopter with a hexapod ground robot for coordinated terrain surveying. A walking robot that only knows its joint angles is walking blind: it can’t tell when a foot has actually touched down, whether it landed on a slope or a rock, or how its weight is split between legs.</p>
             <p>I designed a sensing foot for the MKII hexapod (6 legs, 18 motors, 7.47 kg, tripod gait) that answers three questions every step:</p>
             <ol>
@@ -72,9 +72,23 @@
               <li><b>Where is the push centered?</b> Center of pressure (COP) in x and y, which points uphill on a slope.</li>
             </ol>
             <p>Combined with the leg’s joint angles, a few footfalls are enough to estimate the angle of the ground under the robot.</p>
+            <p>Design constraints I worked to:</p>
+            <ul>
+              <li><b>Load:</b> about 24 N per standing foot (7.47 kg robot, tripod gait), and a re-contact spike of about 7× that (≈166 N) when a foot slips and lands again.</li>
+              <li><b>Fit:</b> a socket that clamps onto the real Ø32.7 mm round tibia tip; foot Ø52 mm.</li>
+              <li><b>Strength:</b> safety factor of 2 on the printed parts at the worst-case spike.</li>
+              <li><b>Signal:</b> no false contacts while the leg swings, and a clean force reading at the 24 N standing load.</li>
+            </ul>
+          </section>
+          <section id="role" aria-labelledby="role-h">
+            <h2 id="role-h" class="subhead">My role vs. the team</h2>
+            <ul>
+              <li><b>Me (Mechanical Co-Lead):</b> designed the foot through all three revisions, built and tested the earlier prototypes, and validated each design change with MuJoCo simulations, FEA, and Arduino (C++)/Python scripts for real-time force visualization.</li>
+              <li><b>The CUPI team:</b> the Symbiote system around it, including the MKII hexapod and its UAV partner.</li>
+            </ul>
           </section>
           <section id="build" aria-labelledby="build-h">
-            <h2 id="build-h" class="subhead">How it works</h2>
+            <h2 id="build-h" class="subhead">Design &amp; CAD</h2>
             <p>Two sensor types split the job: <b>the load cell measures total force, and four force-sensitive resistors (FSRs) measure where that force lands.</b> Force flows through them in series, from the ground up:</p>
             <ol>
               <li><b>Sole:</b> molded VytaFlex 60 urethane, about 4 mm thick with a crosshatch tread. It grips, and it spreads sharp point loads so the FSRs see a smooth pressure shift instead of a spike.</li>
@@ -86,31 +100,10 @@
             </ol>
             <p>Because every newton passes through the FSRs and then the load cell, the load cell reads all of the force, and the FSRs only need to report the split. The two circuits stay electrically separate. An FSR’s conductance (1/resistance) is roughly proportional to force, so the COP is a force-weighted average of the four puck positions, always between −11 and +11 mm. On a slope it shifts toward the uphill side, because the high side of the sole touches first and carries more load.</p>
             <p>Electronics: an Arduino Uno, an HX711 for the load cell, and each FSR in a voltage divider with a 2.2 kΩ resistor. The firmware streams time, force, a contact flag, COP x and y, sole squish and the raw sensor values about every 20 ms.</p>
-            <p>The printed parts are planned in ASA. TPU, used on the first prototype, is too rubbery for the socket, which has to hold the load cell rigidly and clamp onto the tibia. The sole is VytaFlex 60 instead of silicone, which grips clean indoor floors but tears and wears outdoors. The sole attaches mechanically (a clamp frame or cast-in undercuts), which also makes it swappable between indoor and outdoor soles.</p>
-          </section>
-          <section id="evolution" aria-labelledby="evolution-h">
-            <h2 id="evolution-h" class="subhead">Design evolution</h2>
-            <p>The foot went through three versions, each one fixing what the last one taught us.</p>
-            <div class="table-scroll">
-              <table class="spec labeled">
-                <thead><tr><th scope="col">Version</th><th scope="col">Sensors</th><th scope="col">Structure</th><th scope="col">What changed and why</th></tr></thead>
-                <tbody>
-                  <tr><td class="pn">Rev B · Nov 2026</td><td>1 button load cell (30 kg) + 4 FSRs</td><td data-label="Structure">Round Ø52 mm foot, ASA printed parts, VytaFlex 60 sole</td><td data-label="Why">Round shape removes the weak square corners. One sealed button cell replaces two stacked cells. Urethane sole survives concrete and gravel.</td></tr>
-                  <tr><td class="pn">Rev A · Oct 2026</td><td>2 stacked 50 kg half-bridge load cells + 4 FSRs</td><td data-label="Structure">Square puck plate, PETG-class parts, silicone sole</td><td data-label="Why">First full foot built around the real tibia. COP in millimeters instead of a fake angle. Divider resistors changed from 10 kΩ to 2.2 kΩ so the FSRs stop saturating.</td></tr>
-                  <tr><td class="pn">Rev 2.4 · Sept 2026</td><td>50 kg half-bridge kit + 4-zone Velostat pad</td><td data-label="Structure">Single TPU foot cap on a one-leg test rig</td><td data-label="Why">Proved the concept. A review of its demo video showed the firmware’s “±45° pitch” was really just reporting which zone was pressed, and the sensor was calibrated far below real walking loads.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>Lessons carried forward:</p>
-            <ul>
-              <li><b>Calibrate at the real working load:</b> about 24 N per standing foot for a 7.47 kg robot in a tripod gait, not a light finger press.</li>
-              <li><b>Check the real part, not the CAD model.</b> The tibia turned out to be round (Ø32.7 mm), not the rounded square in the original file, so I resized the socket pocket to a Ø33.2 mm circle with an R15.25 floor fillet to match the dome tip.</li>
-              <li><b>Measure the assembly.</b> Checking the Rev A STEP file showed the FSRs sat on diagonals, not on the axes the first code assumed, plus a pinch point at the FSR tails and over 3 mm of travel before any hard stop.</li>
-            </ul>
           </section>
           <section id="testing" aria-labelledby="testing-h">
-            <h2 id="testing-h" class="subhead">Simulation</h2>
-            <p>Before buying parts, the design was tested in four simulations, using geometry from my CAD and the robot’s real loads. Each one changed a design decision.</p>
+            <h2 id="testing-h" class="subhead">Simulation &amp; FEA</h2>
+            <p>Before buying parts, I validated the design in four simulations, using geometry from my CAD and the robot’s real loads. Each one changed a design decision.</p>
             <p><b>1. Single-leg walking sim (MuJoCo).</b> A 3-joint leg probed a tilted plate on four terrains at 16 N, with sensor noise, drift and hysteresis added on purpose. The sensor math passed all 12 checks: no false contacts, COP pointing uphill, and ground angle recovered within 2°.</p>
             <div class="table-scroll">
               <table class="spec">
@@ -128,9 +121,31 @@
             <p><b>3. Sensor-signal study: does the filament change the readings?</b> Not for the load cell: all force passes through it in series, and the plate bends at most 0.32 mm against a 1.2 mm gap, so nothing bypasses the sensors. Not for the COP either: the error stays under 0.3 mm for every filament. It does affect FSR evenness a little: a soft 3 mm plate bows and lifts up to 25% of a puck face off its FSR, while at 5 mm every filament keeps full contact (Fig. 6). Going from 3 to 5 mm is about 4.6× stiffer, which mattered far more than the material.</p>
             <p><b>4. Load-cell comparison.</b> An interactive footstep simulation, <a href="#loadcell">below</a>, compared the two stacked half-bridge cells against a single button cell. The 30 kg button keeps a safe margin for stumbles and drops (an uncapped spike reaches about 166 N, or 17 kg) while still giving a clean signal at the 24 N standing load.</p>
           </section>
+          <section id="evolution" aria-labelledby="evolution-h">
+            <h2 id="evolution-h" class="subhead">Prototyping &amp; DFM</h2>
+            <p>The foot went through three versions, each one fixing what the last one taught us.</p>
+            <div class="table-scroll">
+              <table class="spec labeled">
+                <thead><tr><th scope="col">Version</th><th scope="col">Sensors</th><th scope="col">Structure</th><th scope="col">What changed and why</th></tr></thead>
+                <tbody>
+                  <tr><td class="pn">Rev B · Nov 2026</td><td>1 button load cell (30 kg) + 4 FSRs</td><td data-label="Structure">Round Ø52 mm foot, ASA printed parts, VytaFlex 60 sole</td><td data-label="Why">Round shape removes the weak square corners. One sealed button cell replaces two stacked cells. Urethane sole survives concrete and gravel.</td></tr>
+                  <tr><td class="pn">Rev A · Oct 2026</td><td>2 stacked 50 kg half-bridge load cells + 4 FSRs</td><td data-label="Structure">Square puck plate, PETG-class parts, silicone sole</td><td data-label="Why">First full foot built around the real tibia. COP in millimeters instead of a fake angle. Divider resistors changed from 10 kΩ to 2.2 kΩ so the FSRs stop saturating.</td></tr>
+                  <tr><td class="pn">Rev 2.4 · Sept 2026</td><td>50 kg half-bridge kit + 4-zone Velostat pad</td><td data-label="Structure">Single TPU foot cap on a one-leg test rig</td><td data-label="Why">Proved the concept. A review of its demo video showed the firmware’s “±45° pitch” was really just reporting which zone was pressed, and the sensor was calibrated far below real walking loads.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Lessons carried forward:</p>
+            <ul>
+              <li><b>Calibrate at the real working load:</b> about 24 N per standing foot for a 7.47 kg robot in a tripod gait, not a light finger press.</li>
+              <li><b>Check the real part, not the CAD model.</b> The tibia turned out to be round (Ø32.7 mm), not the rounded square in the original file, so I resized the socket pocket to a Ø33.2 mm circle with an R15.25 floor fillet to match the dome tip.</li>
+              <li><b>Measure the assembly.</b> Checking the Rev A STEP file showed the FSRs sat on diagonals, not on the axes the first code assumed, plus a pinch point at the FSR tails and over 3 mm of travel before any hard stop.</li>
+            </ul>
+            <p>The printed parts are planned in ASA. TPU, used on the first prototype, is too rubbery for the socket, which has to hold the load cell rigidly and clamp onto the tibia. The sole is VytaFlex 60 instead of silicone, which grips clean indoor floors but tears and wears outdoors. The sole attaches mechanically (a clamp frame or cast-in undercuts), which also makes it swappable between indoor and outdoor soles.</p>
+          </section>
           <section id="status" aria-labelledby="status-h">
-            <h2 id="status-h" class="subhead">Status and next steps</h2>
-            <p>Rev B’s design direction is locked and the CAD is being finalized in Onshape. The firmware compiles, but nothing has run on Rev B hardware yet. Next:</p>
+            <h2 id="status-h" class="subhead">Test &amp; validation</h2>
+            <p><b>Validated so far:</b> the Rev 2.4 prototype was built and run on a one-leg test rig, and its demo exposed the firmware and calibration bugs listed under Prototyping. Rev B is validated in simulation only: slope within 2° (MuJoCo), a ≥5 mm plate passing in all eight filaments with the spike capped (FEA), and COP error under 0.3 mm (sensor-signal study).</p>
+            <p><b>Not yet validated:</b> Rev B hardware. The CAD is being finalized in Onshape and the firmware compiles. Next:</p>
             <ol>
               <li>Add the button cell details to the CAD: a steel contact disc under the button, an anti-tip guide for the carrier, and an overload stop.</li>
               <li>Thicken the carrier (about 8 mm, or switch to Nylon-CF), since one center button now carries the bending that two cells used to share.</li>

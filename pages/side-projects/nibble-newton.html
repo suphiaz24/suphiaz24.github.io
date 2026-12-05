@@ -37,15 +37,15 @@
       <nav class="toc">
         <div class="toc-proj">
           <div class="toc-row"><a href="../projects/tactile-foot-sensor.html">Tactile Foot Sensor</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-foot" aria-label="Tactile Foot Sensor sections"></button></div>
-          <ul id="toc-foot" hidden><li><a href="../projects/tactile-foot-sensor.html#purpose">Purpose</a></li><li><a href="../projects/tactile-foot-sensor.html#build">How it works</a></li><li><a href="../projects/tactile-foot-sensor.html#evolution">Design evolution</a></li><li><a href="../projects/tactile-foot-sensor.html#testing">Simulation</a></li><li><a href="../projects/tactile-foot-sensor.html#status">Status and next steps</a></li><li><a href="../projects/tactile-foot-sensor.html#specs">Specifications</a></li><li><a href="../projects/tactile-foot-sensor.html#figures">Figures</a></li><li><a href="../projects/tactile-foot-sensor.html#loadcell">Load-cell comparison</a></li></ul>
+          <ul id="toc-foot" hidden><li><a href="../projects/tactile-foot-sensor.html#purpose">Objective &amp; constraints</a></li><li><a href="../projects/tactile-foot-sensor.html#role">My role vs. the team</a></li><li><a href="../projects/tactile-foot-sensor.html#build">Design &amp; CAD</a></li><li><a href="../projects/tactile-foot-sensor.html#testing">Simulation &amp; FEA</a></li><li><a href="../projects/tactile-foot-sensor.html#evolution">Prototyping &amp; DFM</a></li><li><a href="../projects/tactile-foot-sensor.html#status">Test &amp; validation</a></li><li><a href="../projects/tactile-foot-sensor.html#specs">Specifications</a></li><li><a href="../projects/tactile-foot-sensor.html#figures">Figures</a></li><li><a href="../projects/tactile-foot-sensor.html#loadcell">Load-cell comparison</a></li></ul>
         </div>
         <div class="toc-proj">
           <div class="toc-row"><a href="nibble-newton.html" aria-current="page">Nibble Newton</a><button type="button" class="toc-tog" aria-expanded="true" aria-controls="toc-nibble" aria-label="Nibble Newton sections"></button></div>
-          <ul id="toc-nibble"><li><a href="#overview">Overview</a></li><li><a href="#prototyping">Prototyping</a></li><li><a href="#build">Build &amp; results</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li></ul>
+          <ul id="toc-nibble"><li><a href="#overview">Objective &amp; constraints</a></li><li><a href="#role">My role vs. the team</a></li><li><a href="#cad">Design &amp; CAD</a></li><li><a href="#prototyping">Prototyping &amp; DFM</a></li><li><a href="#build">Test &amp; validation</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li></ul>
         </div>
         <div class="toc-proj">
           <div class="toc-row"><a href="../projects/flapping-wing-vehicle.html">Flapping-Wing Vehicle</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-fwv" aria-label="Flapping-Wing Vehicle sections"></button></div>
-          <ul id="toc-fwv" hidden><li><a href="../projects/flapping-wing-vehicle.html#purpose">Purpose</a></li><li><a href="../projects/flapping-wing-vehicle.html#build">How it’s built</a></li><li><a href="../projects/flapping-wing-vehicle.html#specs">Specifications</a></li><li><a href="../projects/flapping-wing-vehicle.html#figures">Figures</a></li><li><a href="../projects/flapping-wing-vehicle.html#mechanism">Live mechanism</a></li></ul>
+          <ul id="toc-fwv" hidden><li><a href="../projects/flapping-wing-vehicle.html#purpose">Objective &amp; constraints</a></li><li><a href="../projects/flapping-wing-vehicle.html#role">My role vs. the team</a></li><li><a href="../projects/flapping-wing-vehicle.html#build">CAD &amp; simulation</a></li><li><a href="../projects/flapping-wing-vehicle.html#proto">Prototyping</a></li><li><a href="../projects/flapping-wing-vehicle.html#validation">Test &amp; validation</a></li><li><a href="../projects/flapping-wing-vehicle.html#specs">Specifications</a></li><li><a href="../projects/flapping-wing-vehicle.html#figures">Figures</a></li><li><a href="../projects/flapping-wing-vehicle.html#mechanism">Live mechanism</a></li></ul>
         </div>
       </nav>
     </aside>
@@ -54,24 +54,40 @@
       <header class="product-head">
         <h1>Nibble Newton</h1>
         <p class="sub"><span class="pn">NHRL-01</span> · 3 lb beetleweight · Team Bootleg · National Havoc Robot League (NHRL) · Mechanical Design Lead · Nov 2025 – present</p>
-        <p class="fab"><b>Fabrication</b><span>3D printing (PLA, TPU)</span><span>Urethane casting</span><span>Assembly to tight tolerances</span></p>
+        <p class="fab"><b>Fabrication</b><span>3D printing (PLA, TPU)</span><span>Urethane casting</span><span>Outsourced CNC &amp; carbon fiber</span></p>
       </header>
 
       <div class="product-body">
         <div class="lead">
         <div class="desc">
+          <p class="tldr"><b>In short</b> I led mechanical design and did all of the CAD for a 4-person team’s 3 lb combat robot: hand sketches to a full Onshape model in 6 weeks, 1 oz under the weight limit. It survived 4 NHRL matches without structural failure.</p>
           <section id="overview" aria-labelledby="overview-h">
-            <h2 id="overview-h" class="subhead">Overview</h2>
-            <p>Nibble Newton is a 3 lb beetleweight combat robot built by Bootleg, a 4-person side-project combat robotics team, to compete in the National Havoc Robot League (NHRL).</p>
-            <p>I led mechanical design for a 4-person team building a 3 lb beetleweight combat robot, taking it from hand sketches to a full Onshape CAD model in 6 weeks and meeting the 3 lb weight limit with 1 oz to spare.</p>
+            <h2 id="overview-h" class="subhead">Objective &amp; constraints</h2>
+            <p>Build a beetleweight combat robot for the National Havoc Robot League (NHRL) with Bootleg, a 4-person side-project team.</p>
+            <ul>
+              <li><b>Weight:</b> 3 lb class limit, including weapon, drive, armor and electronics.</li>
+              <li><b>Schedule:</b> 6 weeks from first sketch to a complete CAD model.</li>
+              <li><b>Durability:</b> survive repeated impacts in competition.</li>
+            </ul>
+          </section>
+          <section id="role" aria-labelledby="role-h">
+            <h2 id="role-h" class="subhead">My role vs. the team</h2>
+            <ul>
+              <li><b>Me (Mechanical Design Lead):</b> all CAD in Onshape, the 3D-printed PLA/TPU parts, the cast urethane wheels, the parts drawn up for outsourced CNC and carbon fiber, and assembly of every subsystem.</li>
+              <li><b>The team:</b> built and tested 2 prototype iterations together and competed.</li>
+            </ul>
+          </section>
+          <section id="cad" aria-labelledby="cad-h">
+            <h2 id="cad-h" class="subhead">Design &amp; CAD</h2>
+            <p>I took the robot from hand sketches to a full Onshape model in 6 weeks and closed the weight budget at 1 oz under the 3 lb limit.</p>
           </section>
           <section id="prototyping" aria-labelledby="prototyping-h">
-            <h2 id="prototyping-h" class="subhead">Prototyping</h2>
-            <p>We built and tested 2 prototype iterations, validating each subsystem before committing to final hardware for the competition build.</p>
+            <h2 id="prototyping-h" class="subhead">Prototyping &amp; DFM</h2>
+            <p>We built and tested 2 prototype iterations, validating each subsystem before committing to the competition build. For that build I designed parts for outsourced CNC machining and carbon-fiber fabrication across 2 vendors, printed PLA and TPU parts, and cast the wheels in VytaFlex 40 urethane.</p>
           </section>
           <section id="build" aria-labelledby="build-h">
-            <h2 id="build-h" class="subhead">Build &amp; results</h2>
-            <p>I fabricated PLA/TPU 3D prints and cast urethane (VytaFlex 40) wheels, designed parts for CNC and carbon fiber fabrication outsourced to 2 vendors, and assembled every subsystem to tight tolerances. The robot survived 4 competition matches without structural failure.</p>
+            <h2 id="build-h" class="subhead">Test &amp; validation</h2>
+            <p>The robot survived 4 NHRL competition matches without structural failure.</p>
           </section>
         </div>
 
@@ -86,7 +102,7 @@
               <tr><td class="pn">NHRL-01-A</td><td>Full robot CAD, sketch to model in 6 weeks</td><td data-label="Process">Onshape CAD</td><td data-label="Material">—</td><td data-label="Status">Complete</td></tr>
               <tr><td class="pn">NHRL-01-B</td><td>Custom structural parts</td><td data-label="Process">Outsourced CNC</td><td data-label="Material">—</td><td data-label="Status">Built</td></tr>
               <tr><td class="pn">NHRL-01-C</td><td>Composite panels</td><td data-label="Process">Outsourced CF fabrication</td><td data-label="Material">Carbon fiber</td><td data-label="Status">Built</td></tr>
-              <tr><td class="pn">NHRL-01-D</td><td>Final assembly, 3 lb class with 1 oz to spare</td><td data-label="Process">Assembly to tight tolerances</td><td data-label="Material">—</td><td data-label="Status">Competed: 4 matches, no structural failure</td></tr>
+              <tr><td class="pn">NHRL-01-D</td><td>Final assembly, 3 lb class with 1 oz to spare</td><td data-label="Process">Final assembly</td><td data-label="Material">—</td><td data-label="Status">Competed: 4 matches, no structural failure</td></tr>
             </tbody>
           </table>
         </div>

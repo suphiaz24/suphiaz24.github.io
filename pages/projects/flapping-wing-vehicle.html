@@ -38,15 +38,15 @@
       <nav class="toc">
         <div class="toc-proj">
           <div class="toc-row"><a href="tactile-foot-sensor.html">Tactile Foot Sensor</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-foot" aria-label="Tactile Foot Sensor sections"></button></div>
-          <ul id="toc-foot" hidden><li><a href="tactile-foot-sensor.html#purpose">Purpose</a></li><li><a href="tactile-foot-sensor.html#build">How it works</a></li><li><a href="tactile-foot-sensor.html#evolution">Design evolution</a></li><li><a href="tactile-foot-sensor.html#testing">Simulation</a></li><li><a href="tactile-foot-sensor.html#status">Status and next steps</a></li><li><a href="tactile-foot-sensor.html#specs">Specifications</a></li><li><a href="tactile-foot-sensor.html#figures">Figures</a></li><li><a href="tactile-foot-sensor.html#loadcell">Load-cell comparison</a></li></ul>
+          <ul id="toc-foot" hidden><li><a href="tactile-foot-sensor.html#purpose">Objective &amp; constraints</a></li><li><a href="tactile-foot-sensor.html#role">My role vs. the team</a></li><li><a href="tactile-foot-sensor.html#build">Design &amp; CAD</a></li><li><a href="tactile-foot-sensor.html#testing">Simulation &amp; FEA</a></li><li><a href="tactile-foot-sensor.html#evolution">Prototyping &amp; DFM</a></li><li><a href="tactile-foot-sensor.html#status">Test &amp; validation</a></li><li><a href="tactile-foot-sensor.html#specs">Specifications</a></li><li><a href="tactile-foot-sensor.html#figures">Figures</a></li><li><a href="tactile-foot-sensor.html#loadcell">Load-cell comparison</a></li></ul>
         </div>
         <div class="toc-proj">
           <div class="toc-row"><a href="../side-projects/nibble-newton.html">Nibble Newton</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-nibble" aria-label="Nibble Newton sections"></button></div>
-          <ul id="toc-nibble" hidden><li><a href="../side-projects/nibble-newton.html#overview">Overview</a></li><li><a href="../side-projects/nibble-newton.html#prototyping">Prototyping</a></li><li><a href="../side-projects/nibble-newton.html#build">Build &amp; results</a></li><li><a href="../side-projects/nibble-newton.html#specs">Specifications</a></li><li><a href="../side-projects/nibble-newton.html#figures">Figures</a></li></ul>
+          <ul id="toc-nibble" hidden><li><a href="../side-projects/nibble-newton.html#overview">Objective &amp; constraints</a></li><li><a href="../side-projects/nibble-newton.html#role">My role vs. the team</a></li><li><a href="../side-projects/nibble-newton.html#cad">Design &amp; CAD</a></li><li><a href="../side-projects/nibble-newton.html#prototyping">Prototyping &amp; DFM</a></li><li><a href="../side-projects/nibble-newton.html#build">Test &amp; validation</a></li><li><a href="../side-projects/nibble-newton.html#specs">Specifications</a></li><li><a href="../side-projects/nibble-newton.html#figures">Figures</a></li></ul>
         </div>
         <div class="toc-proj">
           <div class="toc-row"><a href="flapping-wing-vehicle.html" aria-current="page">Flapping-Wing Vehicle</a><button type="button" class="toc-tog" aria-expanded="true" aria-controls="toc-fwv" aria-label="Flapping-Wing Vehicle sections"></button></div>
-          <ul id="toc-fwv"><li><a href="#purpose">Purpose</a></li><li><a href="#build">How it’s built</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li><li><a href="#mechanism">Live mechanism</a></li></ul>
+          <ul id="toc-fwv"><li><a href="#purpose">Objective &amp; constraints</a></li><li><a href="#role">My role vs. the team</a></li><li><a href="#build">CAD &amp; simulation</a></li><li><a href="#proto">Prototyping</a></li><li><a href="#validation">Test &amp; validation</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li><li><a href="#mechanism">Live mechanism</a></li></ul>
         </div>
       </nav>
     </aside>
@@ -61,13 +61,34 @@
       <div class="product-body">
         <div class="lead">
         <div class="desc">
+          <p class="tldr"><b>In short</b> I built the Fusion 360 simulation assembly of the wing drive (crank, paired meshing gears, linkage, bearings) for a roughly 300 g robot that swims and flies, and ran motion studies to check its range of motion before fabrication. The project is at the CAD stage; nothing has been tested on hardware yet.</p>
           <section id="purpose" aria-labelledby="purpose-h">
-            <h2 id="purpose-h" class="subhead">Purpose</h2>
-            <p>In the lab’s bird design subgroup, I’m helping develop a flapping-wing aerial-aquatic vehicle modeled on MIT’s FAAV: a roughly 300 g robot, inspired by diving birds, that can both swim and fly (<a href="https://news.mit.edu/2026/new-flapping-robot-swims-and-flies-like-diving-bird-0709" target="_blank" rel="noopener noreferrer">MIT News</a>).</p>
+            <h2 id="purpose-h" class="subhead">Objective &amp; constraints</h2>
+            <p>The lab’s bird design subgroup is developing a flapping-wing aerial-aquatic vehicle modeled on MIT’s FAAV: a robot inspired by diving birds that can both swim and fly (<a href="https://news.mit.edu/2026/new-flapping-robot-swims-and-flies-like-diving-bird-0709" target="_blank" rel="noopener noreferrer">MIT News</a>).</p>
+            <ul>
+              <li><b>Mass:</b> roughly 300 g for the whole vehicle.</li>
+              <li><b>Function:</b> one drive has to flap the wings in both air and water.</li>
+              <li><b>Process:</b> confirm the mechanism’s range of motion in CAD before anything is fabricated.</li>
+            </ul>
+          </section>
+          <section id="role" aria-labelledby="role-h">
+            <h2 id="role-h" class="subhead">My role vs. the team</h2>
+            <ul>
+              <li><b>Me (Undergraduate Researcher):</b> the Fusion 360 simulation assembly of the wing drive, its mates and joint constraints, and the motion studies (Figs. 1 and 2).</li>
+              <li><b>The lab:</b> the overall vehicle design in the bird design subgroup, advised by Dr. Sunghwan Jung.</li>
+            </ul>
           </section>
           <section id="build" aria-labelledby="build-h">
-            <h2 id="build-h" class="subhead">How it’s built</h2>
-            <p>I built a Fusion 360 simulation assembly of the flapping-wing mechanism, a crank driving a gear and linkage, defining mates and joint constraints to model the wing kinematics and verify range of motion before anything is fabricated. The wing membrane is cut from fabric using a paper template and hand-sewn (Figs. 3 and 4).</p>
+            <h2 id="build-h" class="subhead">CAD &amp; simulation</h2>
+            <p>The drive is a crank turning a gear and linkage. I modeled it as a simulation assembly with mates and joint constraints, then ran a motion study to check the joint range. A later iteration added paired meshing gears, ball bearings and a crank rod (Fig. 2).</p>
+          </section>
+          <section id="proto" aria-labelledby="proto-h">
+            <h2 id="proto-h" class="subhead">Prototyping</h2>
+            <p>The wing membrane is cut from ripstop fabric using a paper template and hand-sewn (Figs. 3 and 4).</p>
+          </section>
+          <section id="validation" aria-labelledby="validation-h">
+            <h2 id="validation-h" class="subhead">Test &amp; validation</h2>
+            <p>Validated in simulation only: the motion studies confirm the assembly moves through its range. The drive hasn’t been fabricated or tested yet.</p>
           </section>
         </div>
 
