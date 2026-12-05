@@ -21,13 +21,11 @@
     <a class="brand" href="../../">SUPHIA ZHANG <span>· Mechanical</span></a>
     <nav class="nav hang" aria-label="Primary">
       <a class="sign" href="../../#projects" aria-current="page"><span class="plate">Projects</span></a>
-      <a class="sign" href="../../#side-projects"><span class="plate">Side<span class="xl"> projects</span></span></a>
       <a class="sign" href="../../#experience"><span class="plate">Experience</span></a>
       <a class="sign" href="../../#writing"><span class="plate">Writing</span></a>
       <a class="sign" href="../about/index.html"><span class="plate">About</span></a>
       <a class="sign sign-go" href="../../assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener"><span class="plate">Resume</span></a>
     </nav>
-    <div class="draw-ctl"><button type="button" class="draw-btn" aria-pressed="false" aria-label="Drawing mode"><span class="pwr" aria-hidden="true">✎</span> <span class="cmd">draw</span><span class="cur" aria-hidden="true"></span></button></div>
   </div>
 </header>
 
@@ -39,12 +37,16 @@
       <h2>Projects</h2>
       <nav class="toc">
         <div class="toc-proj">
-          <div class="toc-row"><a href="flapping-wing-vehicle.html" aria-current="page">Flapping-Wing Vehicle</a><button type="button" class="toc-tog" aria-expanded="true" aria-controls="toc-fwv" aria-label="Flapping-Wing Vehicle sections"></button></div>
-          <ul id="toc-fwv"><li><a href="#purpose">Purpose</a></li><li><a href="#build">How it’s built</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li><li><a href="#mechanism">Live mechanism</a></li></ul>
-        </div>
-        <div class="toc-proj">
           <div class="toc-row"><a href="tactile-foot-sensor.html">Tactile Foot Sensor</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-foot" aria-label="Tactile Foot Sensor sections"></button></div>
           <ul id="toc-foot" hidden><li><a href="tactile-foot-sensor.html#purpose">Purpose</a></li><li><a href="tactile-foot-sensor.html#build">How it works</a></li><li><a href="tactile-foot-sensor.html#evolution">Design evolution</a></li><li><a href="tactile-foot-sensor.html#testing">Simulation</a></li><li><a href="tactile-foot-sensor.html#status">Status and next steps</a></li><li><a href="tactile-foot-sensor.html#specs">Specifications</a></li><li><a href="tactile-foot-sensor.html#figures">Figures</a></li><li><a href="tactile-foot-sensor.html#loadcell">Load-cell comparison</a></li></ul>
+        </div>
+        <div class="toc-proj">
+          <div class="toc-row"><a href="../side-projects/nibble-newton.html">Nibble Newton</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-nibble" aria-label="Nibble Newton sections"></button></div>
+          <ul id="toc-nibble" hidden><li><a href="../side-projects/nibble-newton.html#overview">Overview</a></li><li><a href="../side-projects/nibble-newton.html#prototyping">Prototyping</a></li><li><a href="../side-projects/nibble-newton.html#build">Build &amp; results</a></li><li><a href="../side-projects/nibble-newton.html#specs">Specifications</a></li><li><a href="../side-projects/nibble-newton.html#figures">Figures</a></li></ul>
+        </div>
+        <div class="toc-proj">
+          <div class="toc-row"><a href="flapping-wing-vehicle.html" aria-current="page">Flapping-Wing Vehicle</a><button type="button" class="toc-tog" aria-expanded="true" aria-controls="toc-fwv" aria-label="Flapping-Wing Vehicle sections"></button></div>
+          <ul id="toc-fwv"><li><a href="#purpose">Purpose</a></li><li><a href="#build">How it’s built</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li><li><a href="#mechanism">Live mechanism</a></li></ul>
         </div>
       </nav>
     </aside>
@@ -69,7 +71,9 @@
           </section>
         </div>
 
-      <section class="specs" id="specs" aria-labelledby="spec-h">
+      <div class="lead-side">
+        <figure class="fig hero-fig"><img src="../../assets/media/faav-wing-iso.jpg" alt="Isometric CAD view of the crank, gear and linkage wing drive" width="960" height="720"><figcaption>Wing drive simulation assembly in Fusion 360: crank, paired gears and linkage.</figcaption></figure>
+        <section class="specs" id="specs" aria-labelledby="spec-h">
         <h2 id="spec-h">Specifications</h2>
         <div class="table-scroll">
           <table class="spec labeled">
@@ -81,6 +85,7 @@
           </table>
         </div>
       </section>
+      </div>
         </div>
         <div class="figs" id="figures">
           <figure class="fig">
@@ -132,8 +137,8 @@
       </section>
 
       <nav class="next" aria-label="More projects">
-        <a href="../../#projects">← All projects</a>
-        <a href="tactile-foot-sensor.html">Next: Tactile Foot Sensor →</a>
+        <a href="../side-projects/nibble-newton.html">← Nibble Newton</a>
+        <a href="../../#projects">All projects →</a>
       </nav>
     </article>
   </div>
@@ -148,13 +153,14 @@
     </dl>
     <div class="order">
       <details class="resume-menu">
-        <summary class="btn"><video class="btn-video" muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/media/resume-bg.mp4" type="video/mp4"></video><span class="btn-label">Resume</span> <span class="caret" aria-hidden="true"></span></summary>
+        <summary class="btn"><span class="btn-label">Resume</span> <span class="caret" aria-hidden="true"></span></summary>
         <ul class="resume-list">
           <li><a href="../../assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener"><strong>Mechanical Engineering</strong><span>Primary</span></a></li>
           <li><a href="../../assets/SZhang_Resume_Manufacturing_Engineering.pdf" target="_blank" rel="noopener"><strong>Manufacturing Engineering</strong></a></li>
           <li><a href="../../assets/SZhang_Resume_Testing_Engineering.pdf" target="_blank" rel="noopener"><strong>Testing Engineering</strong></a></li>
         </ul>
       </details>
+      <div class="draw-ctl"><button type="button" class="draw-btn" aria-pressed="false" aria-label="Drawing mode"><span class="pwr" aria-hidden="true">✎</span> <span class="cmd">draw</span><span class="cur" aria-hidden="true"></span></button></div>
     </div>
   </div>
 </footer>

@@ -528,7 +528,7 @@ html:not(.js) .toc-tog { display: none; }
 }
 
 /* ---------- Portrait placement: phones stack, desktop browsers stay side by side ---------- */
-@media (pointer: fine) {
+@media (pointer: fine) and (min-width: 901px) {
   .intro-grid { grid-template-columns: minmax(0, 1fr) clamp(150px, 26vw, 300px); }
   .intro .portrait-frame { grid-row: auto; max-width: none; }
   .about-page { grid-template-columns: minmax(0, 1fr) clamp(150px, 28vw, 340px); gap: clamp(24px, 4vw, 48px); }
@@ -706,9 +706,6 @@ html:not(.js) .toc-tog { display: none; }
 }
 @media (max-width: 400px) {
   .nav.hang .sign .plate { padding: 5px 4px; font-size: 10px; letter-spacing: 0; }
-}
-@media (pointer: fine) and (max-width: 640px) {
-  .intro-grid { grid-template-columns: minmax(0, 1fr) clamp(110px, 30vw, 160px); gap: var(--s4); }
 }
 .frame .pending b { font-size: clamp(13px, 3.2vw, 22px); }
 @media (max-width: 640px) {
@@ -1009,3 +1006,35 @@ a.skill:hover::after, a.skill:focus-visible::after { color: #fff; }
 /* ---------- Pages without a photo column ---------- */
 .product-body:not(:has(> .figs)) { grid-template-columns: minmax(0, 1fr); }
 .product-body:not(:has(> .figs)) > .lead { max-width: 80ch; }
+
+/* ---------- Review fixes (Dec 2026) ---------- */
+/* Projects: three cards fill one row on desktop */
+#project-track { grid-auto-columns: calc((100% - 2 * var(--s5)) / 3); }
+@media (max-width: 1100px) { #project-track { grid-auto-columns: calc((100% - var(--s5)) / 2); } }
+@media (max-width: 560px) { #project-track { grid-auto-columns: 82%; } }
+
+/* Card photos in full color; CAD renders shown whole on white */
+.card-art img { filter: none; }
+.card-art img.contain { object-fit: contain; background: #fff; padding: var(--s2); }
+
+/* Keep the summary clear of the line drawing behind the portrait */
+.lede { max-width: 60ch; }
+
+/* Resume button: plain and solid, like the rest of the sheet */
+.btn, .btn:hover, .resume-menu > summary.btn {
+  background: var(--ink); background-image: none; animation: none;
+  text-shadow: none; box-shadow: none; border-radius: 4px; color: #fff;
+}
+.btn:hover, .resume-menu > summary.btn:hover { background: #3a3a38; }
+.resume-menu > summary.btn::before { display: none; }
+.resume-menu > summary.btn { font-family: var(--sans); font-weight: 600; letter-spacing: .02em; }
+
+/* Project pages: picture at the top of the side column, then the spec table */
+.lead-side { display: grid; gap: var(--s5); align-content: start; }
+.hero-fig img { aspect-ratio: auto; max-height: 440px; object-fit: contain; background: #fff; }
+@media (min-width: 901px) { .lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* Drawing mode lives in the footer */
+.colophon .order { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s3); }
+.colophon .draw-ctl { margin: 0; align-self: flex-end; }
+@media (max-width: 900px) { .colophon .order { align-items: flex-start; } .colophon .draw-ctl { align-self: flex-start; } }

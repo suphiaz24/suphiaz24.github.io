@@ -21,13 +21,11 @@
     <a class="brand" href="../../">SUPHIA ZHANG <span>· Mechanical</span></a>
     <nav class="nav hang" aria-label="Primary">
       <a class="sign" href="../../#projects" aria-current="page"><span class="plate">Projects</span></a>
-      <a class="sign" href="../../#side-projects"><span class="plate">Side<span class="xl"> projects</span></span></a>
       <a class="sign" href="../../#experience"><span class="plate">Experience</span></a>
       <a class="sign" href="../../#writing"><span class="plate">Writing</span></a>
       <a class="sign" href="../about/index.html"><span class="plate">About</span></a>
       <a class="sign sign-go" href="../../assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener"><span class="plate">Resume</span></a>
     </nav>
-    <div class="draw-ctl"><button type="button" class="draw-btn" aria-pressed="false" aria-label="Drawing mode"><span class="pwr" aria-hidden="true">✎</span> <span class="cmd">draw</span><span class="cur" aria-hidden="true"></span></button></div>
   </div>
 </header>
 
@@ -39,12 +37,16 @@
       <h2>Projects</h2>
       <nav class="toc">
         <div class="toc-proj">
-          <div class="toc-row"><a href="flapping-wing-vehicle.html">Flapping-Wing Vehicle</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-fwv" aria-label="Flapping-Wing Vehicle sections"></button></div>
-          <ul id="toc-fwv" hidden><li><a href="flapping-wing-vehicle.html#purpose">Purpose</a></li><li><a href="flapping-wing-vehicle.html#build">How it’s built</a></li><li><a href="flapping-wing-vehicle.html#specs">Specifications</a></li><li><a href="flapping-wing-vehicle.html#figures">Figures</a></li><li><a href="flapping-wing-vehicle.html#mechanism">Live mechanism</a></li></ul>
-        </div>
-        <div class="toc-proj">
           <div class="toc-row"><a href="tactile-foot-sensor.html" aria-current="page">Tactile Foot Sensor</a><button type="button" class="toc-tog" aria-expanded="true" aria-controls="toc-foot" aria-label="Tactile Foot Sensor sections"></button></div>
           <ul id="toc-foot"><li><a href="#purpose">Purpose</a></li><li><a href="#build">How it works</a></li><li><a href="#evolution">Design evolution</a></li><li><a href="#testing">Simulation</a></li><li><a href="#status">Status and next steps</a></li><li><a href="#specs">Specifications</a></li><li><a href="#figures">Figures</a></li><li><a href="#loadcell">Load-cell comparison</a></li></ul>
+        </div>
+        <div class="toc-proj">
+          <div class="toc-row"><a href="../side-projects/nibble-newton.html">Nibble Newton</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-nibble" aria-label="Nibble Newton sections"></button></div>
+          <ul id="toc-nibble" hidden><li><a href="../side-projects/nibble-newton.html#overview">Overview</a></li><li><a href="../side-projects/nibble-newton.html#prototyping">Prototyping</a></li><li><a href="../side-projects/nibble-newton.html#build">Build &amp; results</a></li><li><a href="../side-projects/nibble-newton.html#specs">Specifications</a></li><li><a href="../side-projects/nibble-newton.html#figures">Figures</a></li></ul>
+        </div>
+        <div class="toc-proj">
+          <div class="toc-row"><a href="flapping-wing-vehicle.html">Flapping-Wing Vehicle</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-fwv" aria-label="Flapping-Wing Vehicle sections"></button></div>
+          <ul id="toc-fwv" hidden><li><a href="flapping-wing-vehicle.html#purpose">Purpose</a></li><li><a href="flapping-wing-vehicle.html#build">How it’s built</a></li><li><a href="flapping-wing-vehicle.html#specs">Specifications</a></li><li><a href="flapping-wing-vehicle.html#figures">Figures</a></li><li><a href="flapping-wing-vehicle.html#mechanism">Live mechanism</a></li></ul>
         </div>
       </nav>
     </aside>
@@ -140,7 +142,12 @@
           </section>
         </div>
 
-      <section class="specs" id="specs" aria-labelledby="spec-h">
+      <div class="lead-side">
+        <figure class="fig hero-fig">
+            <img src="../../assets/media/cupi-foot-revb-cad.png" alt="Exploded CAD view of the round Rev B foot: a tall dark socket cup with a two-bolt clamp on top, a light-blue cylinder below it, then three stacked round discs in teal, yellow and orange" width="436" height="652">
+            <figcaption>Rev B foot in Onshape, exploded: the socket that clamps onto the tibia, the button load cell, and the round Ø52 mm stack below it. CAD in progress.</figcaption>
+          </figure>
+        <section class="specs" id="specs" aria-labelledby="spec-h">
         <h2 id="spec-h">Specifications</h2>
         <div class="table-scroll">
           <table class="spec labeled">
@@ -157,6 +164,7 @@
           </table>
         </div>
       </section>
+      </div>
         </div>
         <div class="figs" id="figures">
           <figure class="fig">
@@ -214,13 +222,9 @@
               <li>VytaFlex 60 sole</li>
             </ol>
           </figure>
-          <figure class="fig fig-fit">
-            <img src="../../assets/media/cupi-foot-revb-cad.png" alt="Exploded CAD view of the round Rev B foot: a tall dark socket cup with a two-bolt clamp on top, a light-blue cylinder below it, then three stacked round discs in teal, yellow and orange" loading="lazy" width="436" height="652">
-            <figcaption><b>Fig. 5</b>Rev B foot in Onshape, exploded: the socket that clamps onto the tibia, the button load cell, and the round Ø52 mm stack below it. CAD in progress.</figcaption>
-          </figure>
           <figure class="fig fig-wide">
             <img src="../../assets/media/cupi-puck-plate-fea.png" alt="Finite element results for four puck plates under a 16 N load at the center: PETG 3 mm bows 31 micrometers and 14% of the puck faces lift off their FSRs; PETG 5 mm bows 11.4, PETG-CF 5 mm 8.3, and Nylon 5 mm 16 micrometers, all with full puck contact" loading="lazy" width="1749" height="1147">
-            <figcaption><b>Fig. 6</b>Puck plate FEA. Top: how far each plate bows under a rock at the center. Bottom: pressure on each puck face, with gray where the puck lifts off its FSR. The model treats the print as solid material and the FSRs as springs. At the final 7.47 kg robot weight (about 24 N per foot in a tripod gait), every bend scales up about 1.5×, with the same ranking.</figcaption>
+            <figcaption><b>Fig. 5</b>Puck plate FEA. Top: how far each plate bows under a rock at the center. Bottom: pressure on each puck face, with gray where the puck lifts off its FSR. The model treats the print as solid material and the FSRs as springs. At the final 7.47 kg robot weight (about 24 N per foot in a tripod gait), every bend scales up about 1.5×, with the same ranking.</figcaption>
           </figure>
         </div>
       </div>
@@ -281,7 +285,8 @@
       </section>
 
       <nav class="next" aria-label="More projects">
-        <a href="flapping-wing-vehicle.html">← Flapping-Wing Vehicle</a>
+        <a href="../../#projects">← All projects</a>
+        <a href="../side-projects/nibble-newton.html">Next: Nibble Newton →</a>
       </nav>
     </article>
   </div>
@@ -296,13 +301,14 @@
     </dl>
     <div class="order">
       <details class="resume-menu">
-        <summary class="btn"><video class="btn-video" muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/media/resume-bg.mp4" type="video/mp4"></video><span class="btn-label">Resume</span> <span class="caret" aria-hidden="true"></span></summary>
+        <summary class="btn"><span class="btn-label">Resume</span> <span class="caret" aria-hidden="true"></span></summary>
         <ul class="resume-list">
           <li><a href="../../assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener"><strong>Mechanical Engineering</strong><span>Primary</span></a></li>
           <li><a href="../../assets/SZhang_Resume_Manufacturing_Engineering.pdf" target="_blank" rel="noopener"><strong>Manufacturing Engineering</strong></a></li>
           <li><a href="../../assets/SZhang_Resume_Testing_Engineering.pdf" target="_blank" rel="noopener"><strong>Testing Engineering</strong></a></li>
         </ul>
       </details>
+      <div class="draw-ctl"><button type="button" class="draw-btn" aria-pressed="false" aria-label="Drawing mode"><span class="pwr" aria-hidden="true">✎</span> <span class="cmd">draw</span><span class="cur" aria-hidden="true"></span></button></div>
     </div>
   </div>
 </footer>

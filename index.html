@@ -23,13 +23,11 @@
     <a class="brand" href="./">SUPHIA ZHANG <span>· Mechanical</span></a>
     <nav class="nav hang" aria-label="Primary">
       <a class="sign" href="#projects"><span class="plate">Projects</span></a>
-      <a class="sign" href="#side-projects"><span class="plate">Side<span class="xl"> projects</span></span></a>
       <a class="sign" href="#experience"><span class="plate">Experience</span></a>
       <a class="sign" href="#writing"><span class="plate">Writing</span></a>
       <a class="sign" href="pages/about/index.html"><span class="plate">About</span></a>
       <a class="sign sign-go" href="assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener"><span class="plate">Resume</span></a>
     </nav>
-    <div class="draw-ctl"><button type="button" class="draw-btn" aria-pressed="false" aria-label="Drawing mode"><span class="pwr" aria-hidden="true">✎</span> <span class="cmd">draw</span><span class="cur" aria-hidden="true"></span></button></div>
   </div>
 </header>
 
@@ -43,7 +41,7 @@
       <p class="more"><a href="pages/about/index.html">More about me →</a></p>
       <div class="order">
         <details class="resume-menu">
-        <summary class="btn"><video class="btn-video" muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/media/resume-bg.mp4" type="video/mp4"></video><span class="btn-label">Resume</span> <span class="caret" aria-hidden="true"></span></summary>
+        <summary class="btn"><span class="btn-label">Resume</span> <span class="caret" aria-hidden="true"></span></summary>
         <ul class="resume-list">
           <li><a href="assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener"><strong>Mechanical Engineering</strong><span>Primary</span></a></li>
           <li><a href="assets/SZhang_Resume_Manufacturing_Engineering.pdf" target="_blank" rel="noopener"><strong>Manufacturing Engineering</strong></a></li>
@@ -66,21 +64,9 @@
     </div>
 
     <ul class="cards track" id="project-track">
-      <li data-cat="aero robotics">
-        <a class="card" href="pages/projects/flapping-wing-vehicle.html">
-          <div class="card-art"><img src="assets/media/faav-wing-iso.jpg" alt="Isometric CAD view of the crank, gear and linkage wing drive" loading="lazy" width="960" height="720"></div>
-          <div class="card-body">
-            <h3>Flapping-Wing Aerial-Aquatic Vehicle</h3>
-            <p>Wing mechanism work on a ~300 g diving-bird robot that swims and flies, modeled on MIT’s FAAV. I built a simulation assembly of the crank, gear, and linkage drive to check its range of motion before fabrication.</p>
-            <span class="tags" aria-label="Tools"><span>Fusion 360</span><span>Motion study</span><span>Kinematics</span></span>
-            <span class="meta"><span><span class="pn">BFL-01</span> Bio-Inspired Fluid Lab</span><span class="mono">2026–</span></span>
-            <span class="card-more">Full project →</span>
-          </div>
-        </a>
-      </li>
       <li data-cat="sensors robotics">
         <a class="card" href="pages/projects/tactile-foot-sensor.html">
-          <div class="card-art"><img src="assets/media/cupi-foot-sensor-wiring.jpg" alt="Prototype wiring: a RedBoard, breadboard, two load cells and force-sensitive resistors" loading="lazy" width="1200" height="1600" style="object-position:center 45%"></div>
+          <div class="card-art"><img src="assets/media/cupi-foot-revb-cad.png" alt="Exploded CAD view of the Rev B foot: socket, button load cell, carrier, puck plate and sole" loading="lazy" width="436" height="652" class="contain"></div>
           <div class="card-body">
             <h3>Tactile Foot Sensor</h3>
             <p>A sensing foot for the 7.47 kg MKII hexapod: one button load cell for total force and four FSRs for center of pressure, in a round ASA foot with a VytaFlex 60 sole. Three revisions, each driven by simulation results.</p>
@@ -90,13 +76,7 @@
           </div>
         </a>
       </li>
-    </ul>
-  </section>
-
-  <section class="wrap section" id="side-projects" aria-labelledby="side-h">
-    <div class="section-head"><h2 id="side-h">Side projects</h2><span class="count">Outside teams and classes</span></div>
-    <ul class="cards side-cards track" id="side-track">
-      <li>
+      <li data-cat="robotics">
         <a class="card" href="pages/side-projects/nibble-newton.html">
           <div class="card-art"><img src="assets/media/Nibble%20Newton%201.png" alt="Nibble Newton, a 3 lb beetleweight combat robot" loading="lazy" width="960" height="720"></div>
           <div class="card-body">
@@ -104,6 +84,18 @@
             <p>A 3 lb beetleweight combat robot built by my team, Bootleg, for NHRL. Hand sketches to full CAD in 6 weeks, 1 oz under the weight limit; the robot survived 4 matches without structural failure.</p>
             <span class="tags" aria-label="Tools"><span>Onshape</span><span>DFM</span><span>Urethane casting</span><span>Prototyping</span></span>
             <span class="meta"><span><span class="pn">NHRL-01</span> Team Bootleg · NHRL</span><span class="mono">2025–</span></span>
+            <span class="card-more">Full project →</span>
+          </div>
+        </a>
+      </li>
+      <li data-cat="aero robotics">
+        <a class="card" href="pages/projects/flapping-wing-vehicle.html">
+          <div class="card-art"><img src="assets/media/faav-wing-iso.jpg" alt="Isometric CAD view of the crank, gear and linkage wing drive" loading="lazy" width="960" height="720"></div>
+          <div class="card-body">
+            <h3>Flapping-Wing Aerial-Aquatic Vehicle</h3>
+            <p>Wing mechanism work on a ~300 g diving-bird robot that swims and flies, modeled on MIT’s FAAV. I built a simulation assembly of the crank, gear, and linkage drive to check its range of motion before fabrication.</p>
+            <span class="tags" aria-label="Tools"><span>Fusion 360</span><span>Motion study</span><span>Kinematics</span></span>
+            <span class="meta"><span><span class="pn">BFL-01</span> Bio-Inspired Fluid Lab</span><span class="mono">2026–</span></span>
             <span class="card-more">Full project →</span>
           </div>
         </a>
@@ -200,13 +192,14 @@
     </dl>
     <div class="order">
       <details class="resume-menu">
-        <summary class="btn"><video class="btn-video" muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/media/resume-bg.mp4" type="video/mp4"></video><span class="btn-label">Resume</span> <span class="caret" aria-hidden="true"></span></summary>
+        <summary class="btn"><span class="btn-label">Resume</span> <span class="caret" aria-hidden="true"></span></summary>
         <ul class="resume-list">
           <li><a href="assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener"><strong>Mechanical Engineering</strong><span>Primary</span></a></li>
           <li><a href="assets/SZhang_Resume_Manufacturing_Engineering.pdf" target="_blank" rel="noopener"><strong>Manufacturing Engineering</strong></a></li>
           <li><a href="assets/SZhang_Resume_Testing_Engineering.pdf" target="_blank" rel="noopener"><strong>Testing Engineering</strong></a></li>
         </ul>
       </details>
+      <div class="draw-ctl"><button type="button" class="draw-btn" aria-pressed="false" aria-label="Drawing mode"><span class="pwr" aria-hidden="true">✎</span> <span class="cmd">draw</span><span class="cur" aria-hidden="true"></span></button></div>
     </div>
   </div>
 </footer>
