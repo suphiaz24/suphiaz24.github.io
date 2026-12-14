@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A/C Refrigerant Conversion · Suphia Zhang</title>
+  <meta name="description" content="MAE 2210 thermodynamics project: converting a 6.5 kW car A/C cycle from R-134a to R-1234yf and sizing what the compressor and expansion valve must change.">
+  <meta name="theme-color" content="#000000">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/playfair-display-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/questrial.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <script src="../../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="../../">Suphia Zhang</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../#projects" data-menu="projects" aria-current="page">Projects</a>
+      <a href="../../#experience" data-menu="experience">Experience</a>
+      <a href="../drawings/index.html">Drawings</a>
+      <a href="../about/index.html">About</a>
+      <a class="res" href="../../assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="crumb"><a href="../../#coursework">Coursework</a> › A/C Refrigerant Conversion</p>
+
+  <div class="product">
+    <aside class="side" aria-label="Coursework projects">
+      <h2>Coursework</h2>
+      <nav class="toc">
+        <div class="toc-proj">
+          <div class="toc-row"><a href="truss-bridge.html">Pedestrian Truss Bridge</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-truss" aria-label="Truss bridge sections"></button></div>
+          <ul id="toc-truss" hidden><li><a href="truss-bridge.html#purpose">Objective &amp; constraints</a></li><li><a href="truss-bridge.html#design">Design decisions</a></li><li><a href="truss-bridge.html#analysis">Analysis</a></li><li><a href="truss-bridge.html#iterations">Iterations</a></li><li><a href="truss-bridge.html#results">Results</a></li><li><a href="truss-bridge.html#figures">Hand calculations</a></li></ul>
+        </div>
+        <div class="toc-proj">
+          <div class="toc-row"><a href="r1234yf-ac-conversion.html" aria-current="page">A/C Refrigerant Conversion</a><button type="button" class="toc-tog" aria-expanded="true" aria-controls="toc-ac" aria-label="A/C conversion sections"></button></div>
+          <ul id="toc-ac"><li><a href="#purpose">Objective</a></li><li><a href="#cycle">The cycle</a></li><li><a href="#results">R-134a vs. R-1234yf</a></li><li><a href="#hardware">What has to change</a></li></ul>
+        </div>
+      </nav>
+    </aside>
+
+    <article>
+      <header class="product-head">
+        <h1>A/C Refrigerant Conversion: R‑134a to R‑1234yf</h1>
+        <p class="sub"><span class="pn">MAE 2210</span> · Thermodynamics · Individual portfolio project · Fall 2026</p>
+        <p class="fab"><b>Methods</b><span>Vapor-compression cycle</span><span>Property tables</span><span>Isentropic efficiency</span><span>Interpolation</span></p>
+      </header>
+
+      <div class="product-body">
+        <div class="lead">
+        <div class="desc">
+          <p class="tldr"><b>In short</b> I redesigned a car A/C cycle for the low-GWP refrigerant R-1234yf at the same 6.50 kW cooling and the same temperatures as an R-134a baseline. It needs 33.7% more mass flow and 10.6% more compressor power, and COP drops 9.5%, so the compressor and expansion valve have to be resized.</p>
+          <p><a class="btn" href="../../assets/media/coursework/r1234yf-full-solution.pdf" target="_blank" rel="noopener">Full worked solution (PDF)</a></p>
+          <section id="purpose" aria-labelledby="purpose-h">
+            <h2 id="purpose-h" class="subhead">Objective</h2>
+            <p>Keep the cooling the same and find what changes when the refrigerant does.</p>
+            <ul>
+              <li><b>Given:</b> 6.50 kW of cooling, 5 °C evaporator, 50 °C condenser, compressor isentropic efficiency 0.75.</li>
+              <li><b>Assumed:</b> no superheat, no subcooling, and an adiabatic expansion valve (h<sub>4</sub> = h<sub>3</sub>).</li>
+              <li><b>Find:</b> every state, the mass flow, power, COP and heat rejection, then compare with R-134a.</li>
+            </ul>
+          </section>
+          <section id="cycle" aria-labelledby="cycle-h">
+            <h2 id="cycle-h" class="subhead">The cycle</h2>
+            <p>I found each state from the R-1234yf property tables. One result surprised me: the ideal compressor outlet (state 2s) lands <em>inside</em> the vapor dome, with quality 0.972, because s<sub>1</sub> = 1.5987 is just below s<sub>g</sub> = 1.6092 kJ/(kg·K). With R-134a that state is superheated, so the superheated table couldn’t be used directly. The actual outlet, at 75% efficiency, is superheated at 53.1 °C, found by interpolating in the 13 bar table.</p>
+          </section>
+          <section id="results" aria-labelledby="results-h">
+            <h2 id="results-h" class="subhead">R-134a vs. R-1234yf</h2>
+            <p>R-1234yf absorbs 25% less heat per kilogram (96.67 vs 129.20 kJ/kg), so more of it has to flow. Each kilogram takes 17% less work, but with 33.7% more mass the total power still rises. The vapor entering the compressor is 16.6% denser, so the volume flow rises less than the mass flow (+14.6%).</p>
+          </section>
+          <section id="hardware" aria-labelledby="hardware-h">
+            <h2 id="hardware-h" class="subhead">What has to change</h2>
+            <ul>
+              <li><b>Compressor:</b> about 14.6% more displacement (ratio 1.146) at the same speed and volumetric efficiency, and the drive and clutch need checking for 10.6% more power.</li>
+              <li><b>Expansion valve:</b> it must pass 33.7% more mass across a smaller pressure drop (9.29 vs 9.56 bar), and the outlet is wetter (x<sub>4</sub> = 0.396 vs 0.329). A valve sized for R-134a would meter the wrong flow, so its opening and setting change.</li>
+              <li><b>Hoses and seals:</b> pressures move by only +2.9% and −1.3%, so pressure ratings are not the main concern.</li>
+            </ul>
+          </section>
+        </div>
+
+      <div class="lead-side">
+        <figure class="fig hero-fig">
+          <svg viewBox="0 0 480 330" role="img" aria-labelledby="cyc-t" style="width:100%;height:auto;display:block;color:var(--ink)">
+            <title id="cyc-t">Vapor-compression cycle: compressor, condenser, expansion valve and evaporator in a loop, with states 1 to 4 and the R-1234yf values at each</title>
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M90 70 H390 M390 70 V130 M390 200 V260 H90 M90 260 V200 M90 130 V70"/>
+              <rect x="170" y="50" width="140" height="40" fill="var(--paper, #fff)"/>
+              <rect x="170" y="240" width="140" height="40" fill="var(--paper, #fff)"/>
+              <path d="M360 130 H420 L405 200 H375 Z" fill="var(--paper, #fff)"/>
+              <path d="M70 130 L110 130 L70 200 L110 200 Z" fill="var(--paper, #fff)"/>
+            </g>
+            <g fill="currentColor" font-family="var(--sans, sans-serif)" font-size="13" text-anchor="middle">
+              <text x="240" y="75">Condenser</text>
+              <text x="240" y="265">Evaporator</text>
+              <text x="440" y="170" text-anchor="start" transform="rotate(90 440 170)">Compressor</text>
+              <text x="40" y="170" transform="rotate(-90 40 170)">Expansion valve</text>
+              <text x="240" y="30" font-size="12">Q̇c = 8.48 kW out</text>
+              <text x="240" y="310" font-size="12">Q̇e = 6.50 kW in</text>
+              <text x="390" y="225" font-size="12">Ẇc = 1.98 kW</text>
+            </g>
+            <g font-family="var(--mono, monospace)" font-size="11" fill="currentColor">
+              <circle cx="390" cy="260" r="11" fill="var(--ink)"/><text x="390" y="264" text-anchor="middle" fill="var(--paper, #fff)">1</text>
+              <circle cx="390" cy="70" r="11" fill="var(--ink)"/><text x="390" y="74" text-anchor="middle" fill="var(--paper, #fff)">2</text>
+              <circle cx="90" cy="70" r="11" fill="var(--ink)"/><text x="90" y="74" text-anchor="middle" fill="var(--paper, #fff)">3</text>
+              <circle cx="90" cy="260" r="11" fill="var(--ink)"/><text x="90" y="264" text-anchor="middle" fill="var(--paper, #fff)">4</text>
+            </g>
+          </svg>
+          <table class="spec" style="margin-top:var(--s2)"><thead><tr><th scope="col">State</th><th scope="col">Phase</th><th scope="col">P (bar)</th><th scope="col">T (°C)</th><th scope="col">h (kJ/kg)</th></tr></thead><tbody><tr><td>1</td><td>Sat. vapor</td><td>3.731</td><td>5</td><td>366.52</td></tr><tr><td>2s</td><td>Wet, x = 0.972</td><td>13.023</td><td>50</td><td>388.59</td></tr><tr><td>2</td><td>Superheated</td><td>13.023</td><td>53.1</td><td>395.95</td></tr><tr><td>3</td><td>Sat. liquid</td><td>13.023</td><td>50</td><td>269.85</td></tr><tr><td>4</td><td>Two-phase, x = 0.396</td><td>3.731</td><td>5</td><td>269.85</td></tr></tbody></table>
+          <figcaption>The R-1234yf cycle at 6.50 kW of cooling. 2s is the ideal compressor outlet; 2 is the actual one at 75% efficiency.</figcaption>
+        </figure>
+        <section class="specs" id="specs" aria-labelledby="spec-h">
+        <h2 id="spec-h">Comparison</h2>
+        <div class="table-scroll">
+          <table class="spec labeled">
+            <thead><tr><th scope="col">Quantity</th><th scope="col">R-134a</th><th scope="col">R-1234yf</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+              <tr><td>Mass flow (kg/s)</td><td data-label="R-134a">0.05031</td><td data-label="R-1234yf">0.06724</td><td data-label="Change">+33.7%</td></tr>
+              <tr><td>Refrigeration effect (kJ/kg)</td><td data-label="R-134a">129.20</td><td data-label="R-1234yf">96.67</td><td data-label="Change">−25.2%</td></tr>
+              <tr><td>Actual work, h₂ − h₁ (kJ/kg)</td><td data-label="R-134a">35.56</td><td data-label="R-1234yf">29.43</td><td data-label="Change">−17.2%</td></tr>
+              <tr><td>Inlet volume flow (m³/h)</td><td data-label="R-134a">10.19</td><td data-label="R-1234yf">11.68</td><td data-label="Change">+14.6%</td></tr>
+              <tr><td>Compressor power (kW)</td><td data-label="R-134a">1.79</td><td data-label="R-1234yf">1.98</td><td data-label="Change">+10.6%</td></tr>
+              <tr><td>Cooling COP</td><td data-label="R-134a">3.63</td><td data-label="R-1234yf">3.28</td><td data-label="Change">−9.5%</td></tr>
+              <tr><td>Pressure ratio</td><td data-label="R-134a">3.64</td><td data-label="R-1234yf">3.49</td><td data-label="Change">−4.1%</td></tr>
+              <tr><td>Evaporator pressure (bar)</td><td data-label="R-134a">3.626</td><td data-label="R-1234yf">3.731</td><td data-label="Change">+2.9%</td></tr>
+              <tr><td>Condenser heat rejection (kW)</td><td data-label="R-134a">8.29</td><td data-label="R-1234yf">8.48</td><td data-label="Change">+2.3%</td></tr>
+              <tr><td>Condenser pressure (bar)</td><td data-label="R-134a">13.189</td><td data-label="R-1234yf">13.023</td><td data-label="Change">−1.3%</td></tr>
+              <tr><td>Quality after valve, x₄</td><td data-label="R-134a">0.329</td><td data-label="R-1234yf">0.396</td><td data-label="Change">+0.067</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+      </div>
+        </div>
+      </div>
+
+      <nav class="next" aria-label="More coursework">
+        <a href="truss-bridge.html">← Pedestrian Truss Bridge</a>
+        <a href="../../#coursework">All coursework →</a>
+      </nav>
+    </article>
+
+  </div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="big">Let’s build something.</p>
+      <p class="seek">Seeking a Summer 2027 mechanical engineering internship.</p>
+    </div>
+    <div class="contact">
+      <span><a href="mailto:suphiaz24@gmail.com">suphiaz24@gmail.com</a><button type="button" class="copy-email" data-copy="suphiaz24@gmail.com" aria-label="Copy email address"><span>copy</span></button></span>
+      <a href="https://www.linkedin.com/in/suphia-zhang" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <details class="resume-menu">
+        <summary>Resume (PDF) ▾</summary>
+        <ul class="resume-list">
+          <li><a href="../../assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener"><strong>Mechanical Engineering</strong><span>Primary</span></a></li>
+          <li><a href="../../assets/SZhang_Resume_Manufacturing_Engineering.pdf" target="_blank" rel="noopener"><strong>Manufacturing Engineering</strong></a></li>
+          <li><a href="../../assets/SZhang_Resume_Testing_Engineering.pdf" target="_blank" rel="noopener"><strong>Testing Engineering</strong></a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

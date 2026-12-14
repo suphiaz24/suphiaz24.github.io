@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedestrian Truss Bridge · Suphia Zhang</title>
+  <meta name="description" content="ENGRD 2020 statics project: a 12 m aluminum Warren truss for 30 kN, sized by hand for FOS ≥ 2 and 9.12 mm deflection at 69.5 kg.">
+  <meta name="theme-color" content="#000000">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/playfair-display-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/questrial.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <script src="../../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="../../">Suphia Zhang</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../#projects" data-menu="projects" aria-current="page">Projects</a>
+      <a href="../../#experience" data-menu="experience">Experience</a>
+      <a href="../drawings/index.html">Drawings</a>
+      <a href="../about/index.html">About</a>
+      <a class="res" href="../../assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="crumb"><a href="../../#coursework">Coursework</a> › Pedestrian Truss Bridge</p>
+
+  <div class="product">
+    <aside class="side" aria-label="Coursework projects">
+      <h2>Coursework</h2>
+      <nav class="toc">
+        <div class="toc-proj">
+          <div class="toc-row"><a href="truss-bridge.html" aria-current="page">Pedestrian Truss Bridge</a><button type="button" class="toc-tog" aria-expanded="true" aria-controls="toc-truss" aria-label="Truss bridge sections"></button></div>
+          <ul id="toc-truss"><li><a href="#purpose">Objective &amp; constraints</a></li><li><a href="#design">Design decisions</a></li><li><a href="#analysis">Analysis</a></li><li><a href="#iterations">Iterations</a></li><li><a href="#results">Results</a></li><li><a href="#figures">Hand calculations</a></li></ul>
+        </div>
+        <div class="toc-proj">
+          <div class="toc-row"><a href="r1234yf-ac-conversion.html">A/C Refrigerant Conversion</a><button type="button" class="toc-tog" aria-expanded="false" aria-controls="toc-ac" aria-label="A/C conversion sections"></button></div>
+          <ul id="toc-ac" hidden><li><a href="r1234yf-ac-conversion.html#purpose">Objective</a></li><li><a href="r1234yf-ac-conversion.html#cycle">The cycle</a></li><li><a href="r1234yf-ac-conversion.html#results">R-134a vs. R-1234yf</a></li><li><a href="r1234yf-ac-conversion.html#hardware">What has to change</a></li></ul>
+        </div>
+      </nav>
+    </aside>
+
+    <article>
+      <header class="product-head">
+        <h1>Pedestrian Truss Bridge</h1>
+        <p class="sub"><span class="pn">ENGRD 2020</span> · Statics &amp; Mechanics of Solids · Individual portfolio project · Fall 2026</p>
+        <p class="fab"><b>Methods</b><span>Method of joints</span><span>Euler buckling</span><span>Unit-load method</span><span>Material selection</span></p>
+      </header>
+
+      <div class="product-body">
+        <div class="lead">
+        <div class="desc">
+          <p class="tldr"><b>In short</b> I designed a 12 m pedestrian truss bridge for a 30 kN load, by hand. An aluminum Warren truss with tube members meets FOS ≥ 2 in every member and deflects 9.12 mm (limit 25 mm), for 69.5 kg total.</p>
+          <section id="purpose" aria-labelledby="purpose-h">
+            <h2 id="purpose-h" class="subhead">Objective &amp; constraints</h2>
+            <p>Design a truss for a footbridge across a narrow gorge, using as little material as possible.</p>
+            <ul>
+              <li><b>Span and size:</b> 12 m span, 2.0–3.0 m truss height, 2.0 m wide (two trusses).</li>
+              <li><b>Load:</b> 30 kN uniform (6,744 lbf), split evenly: 15 kN per truss.</li>
+              <li><b>Strength:</b> factor of safety of at least 2.0 in every member, including self-weight.</li>
+              <li><b>Stiffness:</b> midspan deflection of 25 mm or less.</li>
+              <li><b>Form:</b> planar, pin-jointed, symmetric about the centerline, on a pin and a roller.</li>
+            </ul>
+          </section>
+          <section id="design" aria-labelledby="design-h">
+            <h2 id="design-h" class="subhead">Design decisions</h2>
+            <ul>
+              <li><b>Warren truss, 4 panels of 3 m, no end posts.</b> It has the fewest members and is statically determinate (m + r = 15 + 3 = 18 = 2j). An even panel count puts a joint at midspan.</li>
+              <li><b>3 m tall,</b> the maximum allowed, because a taller truss means smaller chord forces.</li>
+              <li><b>Aluminum</b> (2710 kg/m³, σ<sub>y</sub> = 95 MPa, E = 70 GPa). I compared steel, aluminum, titanium, brass and bronze. Compression members fail by buckling, which depends on E, and aluminum had the best stiffness-to-weight ratio (E/ρ).</li>
+              <li><b>Hollow circular tubes, 2 mm wall.</b> Material far from the center gives a larger moment of inertia for the same weight.</li>
+            </ul>
+          </section>
+          <section id="analysis" aria-labelledby="analysis-h">
+            <h2 id="analysis-h" class="subhead">Analysis</h2>
+            <p>The 15 kN per truss goes to the bottom joints: 1.875 kN at each end and 3.75 kN at the three middle joints. I solved the left half by the method of joints; the right half mirrors it. The largest forces are 7.50 kN compression in the top chord (DF) and 6.564 kN tension in the bottom chord (CE).</p>
+            <ul>
+              <li><b>Tension tubes:</b> needed A ≥ 138.2 mm². A 25 mm tube (A = 144.5 mm²) gives σ = 46.4 MPa in CE with self-weight, so FOS = 2.05.</li>
+              <li><b>Compression tubes:</b> buckling of AB (6.289 kN over 3.354 m, the longest compression member) governs, needing I ≥ 209,413 mm⁴. A 67 mm tube gives I ≈ 215,891 mm⁴.</li>
+              <li><b>Deflection:</b> unit-load method at midspan, 9.12 mm.</li>
+            </ul>
+          </section>
+          <section id="iterations" aria-labelledby="iterations-h">
+            <h2 id="iterations-h" class="subhead">Iterations</h2>
+            <ul>
+              <li>X-bracing in every panel: rejected, since it is statically indeterminate (m + r &gt; 2j) and can’t be solved with statics alone.</li>
+              <li>Vertical end posts: removed. They are zero-force members and would only add weight.</li>
+              <li>Tension tubes: 25 mm instead of 24 mm. At 24 mm the FOS sits right at 2.0, leaving no margin for self-weight.</li>
+              <li>Compression tubes: started at 66 mm, which failed buckling once self-weight was added (I = 206,088 mm⁴, below the 209,413 mm⁴ needed). 67 mm and 68 mm both passed; I picked the lighter 67 mm.</li>
+            </ul>
+          </section>
+          <section id="results" aria-labelledby="results-h">
+            <h2 id="results-h" class="subhead">Results</h2>
+            <p>The design is limited by strength, not stiffness: yield sets the tension tubes and buckling sets the compression tubes, while deflection uses only 9.12 of the 25 mm allowed. A real bridge would also need wind, rain and snow loads, and the dynamic loads of people walking, running or jumping.</p>
+          </section>
+        </div>
+
+      <div class="lead-side">
+        <figure class="fig hero-fig fig-fit"><img src="../../assets/media/coursework/truss-loading.jpg" alt="Hand-drawn Warren truss with joints A to I, 3 m panels, 3 m height, a 15 kN distributed load on top and 1.875 kN end reactions" width="1197" height="397"><figcaption>Loading diagram, drawn by hand: 4 panels × 3 m, 3 m tall, 15 kN per truss.</figcaption></figure>
+        <section class="specs" id="specs" aria-labelledby="spec-h">
+        <h2 id="spec-h">Checks</h2>
+        <div class="table-scroll">
+          <table class="spec labeled">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Requirement</th></tr></thead>
+            <tbody>
+              <tr><td>Lowest FOS (CE, yield, with self-weight)</td><td data-label="Result">2.045</td><td data-label="Requirement">≥ 2.0</td></tr>
+              <tr><td>AB buckling, 67 mm tube</td><td data-label="Result">I = 215,891 mm⁴</td><td data-label="Requirement">≥ 209,413 mm⁴</td></tr>
+              <tr><td>Midspan deflection</td><td data-label="Result">9.12 mm</td><td data-label="Requirement">≤ 25 mm</td></tr>
+              <tr><td>Mass, one truss</td><td data-label="Result">34.76 kg</td><td data-label="Requirement">Minimize</td></tr>
+              <tr><td>Mass, whole bridge</td><td data-label="Result">69.52 kg</td><td data-label="Requirement">Minimize</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+      </div>
+        </div>
+        <div class="figs" id="figures">
+          <figure class="fig fig-fit">
+            <img src="../../assets/media/coursework/truss-work-1.jpg" alt="Handwritten notebook page: support reactions and method of joints for the left half of the truss" loading="lazy" width="893" height="1210">
+            <figcaption><b>Fig. 1</b>Reactions and method of joints, by hand.</figcaption>
+          </figure>
+          <figure class="fig fig-fit">
+            <img src="../../assets/media/coursework/truss-work-2.jpg" alt="Handwritten notebook page: remaining joint equations, a material comparison table, and tube sizing for tension and buckling" loading="lazy" width="874" height="1212">
+            <figcaption><b>Fig. 2</b>Material comparison and first tube sizing for tension and buckling.</figcaption>
+          </figure>
+          <figure class="fig fig-fit">
+            <img src="../../assets/media/coursework/truss-work-3.jpg" alt="Handwritten notebook page: self-weight and mass calculations" loading="lazy" width="850" height="1210">
+            <figcaption><b>Fig. 3</b>Self-weight and mass.</figcaption>
+          </figure>
+          <figure class="fig fig-fit">
+            <img src="../../assets/media/coursework/truss-work-4.jpg" alt="Handwritten notebook page: midspan deflection by the unit-load method" loading="lazy" width="838" height="1210">
+            <figcaption><b>Fig. 4</b>Midspan deflection by the unit-load method.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <nav class="next" aria-label="More coursework">
+        <a href="../../#coursework">← All coursework</a>
+        <a href="r1234yf-ac-conversion.html">A/C Refrigerant Conversion →</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="big">Let’s build something.</p>
+      <p class="seek">Seeking a Summer 2027 mechanical engineering internship.</p>
+    </div>
+    <div class="contact">
+      <span><a href="mailto:suphiaz24@gmail.com">suphiaz24@gmail.com</a><button type="button" class="copy-email" data-copy="suphiaz24@gmail.com" aria-label="Copy email address"><span>copy</span></button></span>
+      <a href="https://www.linkedin.com/in/suphia-zhang" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <details class="resume-menu">
+        <summary>Resume (PDF) ▾</summary>
+        <ul class="resume-list">
+          <li><a href="../../assets/SZhang_Resume_Mechanical_Engineering.pdf" target="_blank" rel="noopener"><strong>Mechanical Engineering</strong><span>Primary</span></a></li>
+          <li><a href="../../assets/SZhang_Resume_Manufacturing_Engineering.pdf" target="_blank" rel="noopener"><strong>Manufacturing Engineering</strong></a></li>
+          <li><a href="../../assets/SZhang_Resume_Testing_Engineering.pdf" target="_blank" rel="noopener"><strong>Testing Engineering</strong></a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
